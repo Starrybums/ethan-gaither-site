@@ -165,8 +165,8 @@ function fab() {
   const after = $('[data-fab-after]');
   const hide = $$('[data-fab-hide], .site-footer');
   const blocked = new Set();
-  let past = false, typing = false, queued = false;
-  const paint = () => { queued = false; el.classList.toggle('is-on', past && !typing && blocked.size === 0); };
+  let past = false, typing = false, queued = false, scrolling = false, lastY = window.scrollY, idleT = 0;
+  const paint = () => { queued = false; el.classList.toggle('is-on', past && !typing && !scrolling && blocked.size === 0); };
   const update = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   if ('IntersectionObserver' in window) {
     if (after) {
@@ -187,6 +187,15 @@ function fab() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+  // Hide the pill while the page scrolls down so it never sits over text or links; show it on a pause or on scroll up.
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, down = y > lastY + 2;
+    if (y < lastY - 2) { scrolling = false; lastY = y; clearTimeout(idleT); update(); return; }
+    if (down) {
+      lastY = y; scrolling = true; update();
+      clearTimeout(idleT); idleT = setTimeout(() => { scrolling = false; update(); }, 350);
+    }
+  }, { passive: true });
   // On iPhone a fixed pill jumps around when the keyboard opens: hide it while a field has focus.
   const field = (t) => t && t.matches && t.matches('input, textarea, select');
   document.addEventListener('focusin', (e) => { typing = field(e.target); update(); });

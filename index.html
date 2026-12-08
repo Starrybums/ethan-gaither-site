@@ -29,14 +29,15 @@
 <!-- The two above-the-fold faces. The other families load on first use. -->
 <link rel="preload" href="/fonts/fraunces-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/home/phone-hollow-oak.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="preload" href="/assets/img/home/desktop-hollow-oak.webp" as="image" type="image/webp" media="(min-width: 900px)">
+<link rel="preload" as="image" type="image/webp" href="/assets/img/home/phone-hollow-oak-400.webp" imagesrcset="/assets/img/home/phone-hollow-oak-400.webp 400w, /assets/img/home/phone-hollow-oak.webp 560w" imagesizes="(min-width: 900px) 200px, 228px" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="/assets/img/home/desktop-hollow-oak.webp" as="image" type="image/webp" media="(min-width: 900px) and (prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="/styles/tokens.css">
 <link rel="stylesheet" href="/styles/base.css">
 <link rel="stylesheet" href="/styles/shell.css">
 <link rel="stylesheet" href="/styles/buttons.css">
 <link rel="stylesheet" href="/styles/motion.css">
 <link rel="stylesheet" href="/styles/pages/home.css">
+<noscript><link rel="stylesheet" href="/styles/pages/home-below.css"></noscript>
 <!-- "js": JavaScript runs, so reveals may hide content until it is seen. "motion-ok": the visitor has not asked for
      reduced motion; every animation is gated on it, so reduced-motion visitors get the finished page. -->
 <script>(function(){var d=document.documentElement,c=' js';try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)c+=' motion-ok'}catch(e){}d.className+=c})()</script>
@@ -76,8 +77,6 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- 1. First screen: "in sync". The last word of the heading and the sample in the phone change together (js/home.js).
-       Without JavaScript or with reduced motion the heading says "businesses." and the first sample stays. -->
   <section class="hero" data-fab-after data-wash="#1D3A2C" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
       <div class="hero__copy">
@@ -91,23 +90,23 @@
         <p class="hero__cue"><a href="#build"><span>Scroll down. Watch one get built.</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><use href="#i-down"/></svg></a></p>
       </div>
       <div class="hero__stage">
-        <p class="hero__tag"><a data-hero-link href="/samples/hollow-oak/">Hollow Oak Coffee</a> <span>· sample site, not a real business</span></p>
+        <p class="hero__tag"><a class="mo-only" data-hero-link href="/samples/hollow-oak/">Hollow Oak Coffee</a><a class="st-only" href="/samples/summit-plumbing/">Switchback Plumbing</a> <span class="mo-only" data-hero-fine>· sample site, not a real business</span><span class="st-only">· sample site, not a real business</span></p>
         <div class="hbrowser" aria-hidden="true">
-          <div class="hbrowser__bar"><i></i><i></i><i></i><span data-hero-url>hollow-oak.example</span></div>
-          <div class="hbrowser__view"><img src="/assets/img/home/desktop-hollow-oak.webp" width="1100" height="688" alt="" loading="lazy" decoding="async"></div>
+          <div class="hbrowser__bar"><i></i><i></i><i></i><span class="mo-only" data-hero-url>hollow-oak.example</span><span class="st-only">switchback-plumbing.example</span></div>
+          <div class="hbrowser__view"><img class="mo-only" src="/assets/img/home/desktop-hollow-oak.webp" width="1100" height="688" alt="" loading="lazy" decoding="async"><img class="st-only" src="/assets/img/home/desktop-summit-plumbing.webp" width="1100" height="688" alt="" loading="lazy" decoding="async"></div>
         </div>
         <div class="hphone">
           <div class="pf"><span class="pf__island" aria-hidden="true"></span>
-            <div class="pf__screen" data-hero-screen><img src="/assets/img/home/phone-hollow-oak.webp" width="560" height="1212" alt="The Hollow Oak Coffee sample site on a phone: a green banner that says Good coffee, no rush, with two buttons." fetchpriority="high" decoding="async"></div>
+            <div class="pf__screen" data-hero-screen>
+              <img class="mo-only" src="/assets/img/home/phone-hollow-oak-400.webp" srcset="/assets/img/home/phone-hollow-oak-400.webp 400w, /assets/img/home/phone-hollow-oak.webp 560w" sizes="(min-width: 900px) 200px, 228px" width="560" height="1212" alt="The Hollow Oak Coffee sample site on a phone: a green banner that says Good coffee, no rush, with two buttons." fetchpriority="high" decoding="async">
+              <img class="st-only" src="/assets/img/home/phone-summit-plumbing.webp" width="560" height="1212" alt="The Switchback Plumbing sample site on a phone: a navy banner with a call button and a quote button." loading="lazy" decoding="async">
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. "Watch one get built". Pinned night scene. Without JavaScript or with reduced motion it is not pinned: the finished
-       phone, then the five captions as a list. With motion, js/home.js reads scroll inside requestAnimationFrame and sets
-       has-0 to has-4 (cumulative) and data-step; CSS moves between steps in 420 ms with transform and opacity only. -->
   <section class="build surface-night" id="build" data-build data-wash="#1E4FD6" aria-labelledby="build-title">
     <div class="build__track">
       <div class="build__stage">
@@ -188,24 +187,23 @@
               </li>
             </ol>
             <ol class="rail" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
-            <p class="build__open"><a class="btn btn--text" href="/samples/hollow-oak/">Open the Hollow Oak Coffee sample</a></p>
+            <p class="build__open" data-fab-hide><a class="btn btn--text" href="/samples/hollow-oak/">Open the Hollow Oak Coffee sample</a></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. The samples. A swipe carousel on a phone, a grid from 900 px. The page wash takes the colour of the card in view. -->
   <section class="samples" id="samples" data-wash="#1E4FD6" aria-labelledby="samples-title">
     <div class="wrap samples__head">
       <p class="eyebrow">Samples</p>
-      <h2 id="samples-title">Seven sample sites for businesses that don't exist.</h2>
-      <p class="lede">I'm starting out, so there are no client sites here yet. Each of these is a whole site, built the way yours would be. Open one on your phone.</p>
+      <h2 id="samples-title">Seven samples for businesses that don't exist.</h2>
+      <p class="lede">I'm starting out, so there are no client sites here yet. Six of these open as whole sites, built the way yours would be. Open one on your phone. The seventh is screens from a build.</p>
     </div>
-    <div class="cards">
+    <div class="cards" data-fab-hide>
       <ul class="cards__list" role="list" tabindex="0" aria-label="Sample sites. Swipe sideways to see more.">
         <li class="card" data-wash="#1D3A2C" style="--c:#1D3A2C">
-          <img class="card__img" src="/assets/img/samples/hollow-oak-desktop.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="The Hollow Oak Coffee sample: a dark green banner that says Good coffee, no rush, with a coffee cup beside it.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-hollow-oak.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/hollow-oak-desktop.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="The Hollow Oak Coffee sample: a dark green banner that says Good coffee, no rush, with a coffee cup beside it."></picture>
           <div class="card__body">
             <p class="card__kind">Coffee shop</p>
             <h3 class="card__name"><a class="card__link" href="/samples/hollow-oak/">Hollow Oak Coffee<span class="sr-only"> sample site</span></a></h3>
@@ -215,7 +213,7 @@
           </div>
         </li>
         <li class="card" data-wash="#12305A" style="--c:#12305A">
-          <img class="card__img" src="/assets/img/samples/summit-plumbing-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Switchback Plumbing sample: a navy banner with the headline Plumbing help across Clark County and an orange call button.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-summit-plumbing.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/summit-plumbing-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Switchback Plumbing sample: a navy banner with the headline Plumbing help across Clark County and an orange call button."></picture>
           <div class="card__body">
             <p class="card__kind">Plumbing company</p>
             <h3 class="card__name"><a class="card__link" href="/samples/summit-plumbing/">Switchback Plumbing<span class="sr-only"> sample site</span></a></h3>
@@ -225,7 +223,7 @@
           </div>
         </li>
         <li class="card" data-wash="#B3261E" style="--c:#B3261E">
-          <img class="card__img" src="/assets/img/samples/casa-ortega-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Casa Ortega sample: a red banner with the name in large letters, a call to order button and a round patterned emblem.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-casa-ortega.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/casa-ortega-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Casa Ortega sample: a red banner with the name in large letters, a call to order button and a round patterned emblem."></picture>
           <div class="card__body">
             <p class="card__kind">Mexican restaurant</p>
             <h3 class="card__name"><a class="card__link" href="/samples/casa-ortega/">Casa Ortega<span class="sr-only"> sample site</span></a></h3>
@@ -235,7 +233,7 @@
           </div>
         </li>
         <li class="card" data-wash="#FF3D7F" style="--c:#FF3D7F">
-          <img class="card__img" src="/assets/img/samples/tempo-fitness-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Tempo Fitness sample: a black banner with the headline Train on the beat and a drawing of a metronome.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-tempo-fitness.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/tempo-fitness-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Tempo Fitness sample: a black banner with the headline Train on the beat and a drawing of a metronome."></picture>
           <div class="card__body">
             <p class="card__kind">Fitness studio</p>
             <h3 class="card__name"><a class="card__link" href="/samples/tempo-fitness/">Tempo Fitness<span class="sr-only"> sample site</span></a></h3>
@@ -245,7 +243,7 @@
           </div>
         </li>
         <li class="card" data-wash="#9C3D1A" style="--c:#9C3D1A">
-          <img class="card__img" src="/assets/img/samples/north-fork-apparel-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The North Fork Apparel sample: the headline Clothes for the long way home beside a drawing of a road through hills.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-north-fork-apparel.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/north-fork-apparel-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The North Fork Apparel sample: the headline Clothes for the long way home beside a drawing of a road through hills."></picture>
           <div class="card__body">
             <p class="card__kind">Clothing brand</p>
             <h3 class="card__name"><a class="card__link" href="/samples/north-fork-apparel/">North Fork Apparel<span class="sr-only"> sample site</span></a></h3>
@@ -255,7 +253,7 @@
           </div>
         </li>
         <li class="card" data-wash="#2F5D50" style="--c:#2F5D50">
-          <img class="card__img" src="/assets/img/samples/ridgeline-goods-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Ridgeline Goods sample store: the headline, category and price filters, and the first row of drawn products.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-ridgeline-goods.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/ridgeline-goods-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Ridgeline Goods sample store: the headline, category and price filters, and the first row of drawn products."></picture>
           <div class="card__body">
             <p class="card__kind">Online store</p>
             <h3 class="card__name"><a class="card__link" href="/samples/ridgeline-goods/">Ridgeline Goods<span class="sr-only"> sample site</span></a></h3>
@@ -265,20 +263,19 @@
           </div>
         </li>
         <li class="card card--wide" data-wash="#F2B04B" style="--c:#F2B04B">
-          <img class="card__img" src="/assets/img/samples/lumen-tint-build.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Lumen Tint Studio sample: a white car in 3D beside tint choices, with an estimated total and a Book this button.">
+          <picture><source media="(max-width: 899px)" srcset="/assets/img/home/phone-lumen-tint.webp" width="560" height="1212"><img class="card__img" src="/assets/img/samples/lumen-tint-build.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Lumen Tint Studio sample: a white car in 3D beside tint choices, with an estimated total and a Book this button."></picture>
           <div class="card__body">
             <p class="card__kind">Window tint shop</p>
             <h3 class="card__name"><a class="card__link" href="/samples/lumen-tint/">Lumen Tint Studio<span class="sr-only"> sample site</span></a></h3>
-            <p>A tint builder with a live price, and booking that goes straight to the owner.</p>
-            <p class="card__fine">Sample site, fictional business.</p>
-            <p class="card__go" aria-hidden="true">Open the sample <svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow"/></svg></p>
+            <p>Screens from a build; the demo is not online yet.</p>
+            <p class="card__fine">Fictional business.</p>
+            <p class="card__go" aria-hidden="true">See the screens <svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow"/></svg></p>
           </div>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 4. How it goes. The line draws as you scroll (js/home.js sets --p). Without JavaScript the line is complete. -->
   <section class="how" id="how" data-wash="#1E4FD6" aria-labelledby="how-title">
     <div class="wrap">
       <div class="how__head">
@@ -299,13 +296,12 @@
         <li>
           <span class="how__n" aria-hidden="true">3</span>
           <h3>It goes live in your name</h3>
-          <p>I connect your domain and switch it on, then hand over every login and the files. If something doesn't work the way we agreed, I fix it.</p>
+          <p>I connect your domain and switch it on, then hand over every login and the files. For 14 days after launch, I fix anything that doesn't work the way we agreed.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 5. What comes with it -->
   <section class="offer" id="offer" data-wash="#1E4FD6" aria-labelledby="offer-title">
     <div class="wrap">
       <div class="offer__head">
@@ -334,11 +330,11 @@
           <p>Notes on how to change things, and a fix window after launch for anything I missed.</p>
         </li>
       </ul>
-      <p class="offer__price"><b>Fixed price</b>, agreed before I start, plus WA sales tax. <a href="/services/">The Services page lists what's in and what's out.</a></p>
+      <p class="offer__price" data-fab-hide><b>Fixed price</b>, agreed before I start, plus WA sales tax. <a href="/services/">The Services page lists what's in and what's out.</a></p>
+      <p class="offer__price">Who I build for: <a href="/websites-for-auto-shops/">auto shops</a>, <a href="/websites-for-contractors/">contractors</a> and <a href="/websites-for-tattoo-studios/">tattoo studios</a>.</p>
     </div>
   </section>
 
-  <!-- 6. One person -->
   <section class="who" id="about" data-wash="#1E4FD6" aria-labelledby="who-title">
     <div class="wrap who__grid">
       <figure class="who__photo"><picture>
@@ -355,14 +351,13 @@
     </div>
   </section>
 
-  <!-- 7. Questions (from the Services page) -->
   <section class="faq" id="questions" data-wash="#1E4FD6" aria-labelledby="faq-title">
     <div class="wrap faq__grid">
       <div class="faq__head">
         <p class="eyebrow">Questions</p>
         <h2 id="faq-title">What owners ask first</h2>
       </div>
-      <div class="faq__list">
+      <div class="faq__list" data-fab-hide>
         <details>
           <summary>How long does it take?</summary>
           <div class="faq__a"><p>About four weeks from the day I have your deposit and your content. Late content moves every date.</p></div>
@@ -383,7 +378,6 @@
     </div>
   </section>
 
-  <!-- 8. Closing block -->
   <section class="closing surface-accent" data-fab-hide aria-labelledby="closing-title">
     <div class="wrap closing__inner">
       <h2 id="closing-title">Got a business that needs a site?</h2>
@@ -395,7 +389,6 @@
     </div>
   </section>
 
-  <!-- This page's own icons. -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -433,11 +426,43 @@
       <button type="button" class="btn btn--secondary btn--sm" data-copy-email hidden>Copy email</button>
       <span class="copy-note" data-copy-note role="status" aria-live="polite"></span>
     </div>
+    <div class="site-footer__groups">
+      <nav aria-label="Who I build for">
+        <p class="site-footer__h">Who I build for</p>
+        <ul>
+          <li><a href="/websites-for-auto-shops/">Auto shops</a></li>
+          <li><a href="/websites-for-contractors/">Contractors</a></li>
+          <li><a href="/websites-for-tattoo-studios/">Tattoo studios</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Where I work">
+        <p class="site-footer__h">Where I work</p>
+        <ul>
+          <li><a href="/web-design/vancouver-wa/">Vancouver</a></li>
+          <li><a href="/web-design/camas-wa/">Camas and Washougal</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Guides and services">
+        <p class="site-footer__h">Guides and services</p>
+        <ul>
+          <li><a href="/services/online-booking/">Online booking</a></li>
+          <li><a href="/services/website-redesign/">Website redesign</a></li>
+          <li><a href="/guides/website-cost-washington/">Website cost in Washington</a></li>
+        </ul>
+      </nav>
+    </div>
     <p class="site-footer__note">Built and tested by one person. No tracking.</p>
   </div>
 </footer>
 
 <a class="btn btn--primary btn--sm start-fab" href="/start-a-project/">Start a project</a>
-<script>addEventListener('load',function(){setTimeout(function(){import('/js/home.js')},1500)});setTimeout(function(){var d=document.documentElement;if(!d.classList.contains('home-live'))d.classList.remove('motion-ok')},5000)</script>
+<script>
+/* After the page has loaded: add the styles for everything below the first screen, then (a moment later) the page's script.
+   If either fails, the page falls back to its plain, finished layout: motion-ok is removed, and the hidden sections are shown. */
+addEventListener('load',function(){var d=document.documentElement,off=function(){d.classList.remove('motion-ok')},ran=0,
+run=function(){if(ran++)return;import('/js/home.js').catch(off);setTimeout(function(){if(!d.classList.contains('home-live'))off()},5000)},
+shown=function(){d.classList.add('hm-below');setTimeout(run,1200)};
+setTimeout(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='/styles/pages/home-below.css';l.onload=l.onerror=shown;document.head.appendChild(l);setTimeout(shown,8000)},300)});
+</script>
 </body>
 </html>

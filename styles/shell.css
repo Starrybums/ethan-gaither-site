@@ -317,3 +317,13 @@ html.js.motion-ok [data-reveal-stagger] > * {
 @media print {
   html.js [data-reveal], html.js [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+/* Footer link groups: who I build for, where I work, guides and services. Same markup on every page. */
+.site-footer__groups { display: grid; gap: 4px 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.site-footer__h { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding-block: 8px 2px; }
+.site-footer__groups ul { list-style: none; margin: 0; padding: 0; }
+.site-footer__groups a { display: flex; align-items: center; min-height: var(--tap-min); color: var(--ink-2); text-decoration: none; }
+.site-footer__groups a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
+.site-footer__groups a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+@media (min-width: 640px) { .site-footer__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .site-footer__groups { grid-column: 1 / -1; } }

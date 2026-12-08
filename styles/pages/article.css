@@ -1,0 +1,75 @@
+/* article.css (v4) - the eight search pages: audience pages, town pages, two service pages and the cost guide.
+   Owned by the SEO pages seat (Job 02, agent B4). One calm reading layout that sits beside the home page:
+   same tokens, same pill buttons, same question rows, same full-colour closing block.
+   Order: 1 column, 2 hero, 3 steps (numbered h2), 4 questions, 5 related pages, 6 closing.
+   Everything is readable with no JavaScript. Nothing here animates. */
+
+/* 1. The reading column: about 68 characters, centred, one column at every width. */
+.wrap--col { max-width: calc(68ch + 2 * var(--gutter)); }
+
+/* 2. Hero */
+.art-hero { padding-block: clamp(20px, 5vw, 64px) clamp(8px, 2vw, 20px); }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0 0 clamp(14px, 3vw, 28px); padding: 0; list-style: none; font-size: var(--fs-small); color: var(--ink-2); }
+.crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--ink-2); }
+.crumbs a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--ink-2); text-decoration-color: var(--line); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs [aria-current="page"] { color: var(--ink); }
+.art-hero h1 { max-width: none; margin: 0 0 clamp(16px, 3vw, 26px); font-size: clamp(2.5rem, 1.4rem + 5.4vw, 4.4rem); line-height: .98; font-weight: 300; letter-spacing: var(--track-display, -.03em); }
+.art-hero h1.is-long { font-size: clamp(2.15rem, 1.3rem + 3.8vw, 3.4rem); line-height: 1.02; }
+.art-lede { margin: 0; max-width: none; font-size: var(--fs-lede); line-height: 1.5; color: var(--ink); }
+
+/* 3. Sections: each h2 is a numbered step, with a hairline above it. */
+.art { counter-reset: step; padding-bottom: clamp(32px, 6vw, 72px); }
+.art-sec { padding-top: clamp(26px, 5vw, 44px); }
+.art-sec + .art-sec { margin-top: clamp(26px, 5vw, 44px); border-top: 1px solid var(--line); }
+.art-sec h2 { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; margin: 0 0 16px; font-size: clamp(1.65rem, 1.15rem + 2vw, 2.35rem); line-height: 1.1; letter-spacing: -.018em; counter-increment: step; }
+.art-sec h2::before { content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; margin-top: .05em; border: 2px solid var(--accent); border-radius: 50%; color: var(--accent); font: 600 1rem/1 var(--sans); letter-spacing: 0; }
+.art-sec--plain h2 { display: block; counter-increment: none; }
+.art-sec--plain h2::before { content: none; }
+.art-sec p { max-width: none; margin: 0 0 1em; }
+.art-sec > :last-child { margin-bottom: 0; }
+.art-sec ul, .art-sec ol { margin: 0 0 1em; padding-left: 1.25em; }
+.art-sec li { margin-bottom: .55em; padding-left: .2em; }
+.art-sec li::marker { color: var(--accent); font-weight: 600; }
+.art-sec li:last-child { margin-bottom: 0; }
+.art-sec strong { font-weight: 600; }
+
+/* 4. Questions: the same rows as the home page. */
+.art-faq { margin-top: 4px; border-top: 1px solid var(--ink); }
+.art-faq details { border-bottom: 1px solid var(--line); }
+.art-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font: 400 1.3rem/1.2 var(--serif); letter-spacing: -.01em; }
+.art-faq summary::-webkit-details-marker { display: none; }
+.art-faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform var(--dur-2) var(--ease-out); }
+.art-faq details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.art-faq summary:hover { color: var(--accent-ink); }
+.art-faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.art-faq .art-a { padding: 0 0 22px; color: var(--ink-2); }
+.art-faq .art-a p { margin: 0; }
+
+/* 5. Related pages: two or three siblings, stacked in the same column. */
+.related { padding-block: clamp(40px, 7vw, 88px); border-top: 1px solid var(--line); }
+.related h2 { margin: 0 0 clamp(18px, 3vw, 30px); font-size: clamp(1.65rem, 1.15rem + 2vw, 2.35rem); line-height: 1.1; letter-spacing: -.018em; }
+.related__list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.rel { position: relative; display: flex; flex-direction: column; height: 100%; padding: 20px 22px 22px; border-radius: var(--radius-3); background: var(--paper-2); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+.rel__name { margin: 0 0 8px; font: 400 1.45rem/1.12 var(--serif); letter-spacing: -.015em; }
+.rel__link { color: var(--ink); text-decoration: none; }
+.rel__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.rel__link:focus-visible { outline: none; }
+.rel:has(.rel__link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rel__text { margin: 0; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.5; }
+.rel__go { display: flex; align-items: center; gap: 6px; margin: auto 0 0; padding-top: 14px; color: var(--accent); font-weight: 600; font-size: var(--fs-small); }
+.rel__go::after { content: "\2192"; }
+@media (hover: hover) and (pointer: fine) { .rel:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -28px rgb(21 19 15 / .55); } }
+
+/* 6. Closing block: full colour, the footer sits flat against it. */
+.closing { padding-block: clamp(56px, 11vw, 112px); }
+.closing h2 { max-width: 12em; margin: 0; font-size: clamp(2.2rem, 1rem + 5.4vw, 4.6rem); line-height: 1; }
+.closing .lede { margin: 18px 0 26px; max-width: 28em; color: var(--ink); }
+.closing .actions { gap: 6px 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rel, .art-faq summary::after { transition: none; }
+}
+@media print {
+  .related, .closing { display: none; }
+}

@@ -8,6 +8,8 @@
   .page-hero .lede { font-size: 1.0625rem; margin-bottom: 1em; }
   .page-hero .eyebrow { margin-bottom: 8px; }
 }
+.page-hero + .section--flush { padding-top: 0; }
+.lt-credit { margin-top: 16px; }
 .lt-shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--paper-2); overflow: hidden; border-top: 3px solid var(--lt-sun); }
 .lt-shot img { display: block; width: 100%; height: auto; }
 .lt-shot figcaption { padding: 12px 16px; font-size: var(--fs-small); color: var(--ink-2); }

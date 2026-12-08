@@ -17,7 +17,6 @@
 .cta-panel p { margin: 0; color: var(--ink-2); max-width: 52ch; }
 
 /* Lumen Tint Studio sits in its own list below the six (see the comment in samples/index.html). */
-.sample-grid--more { margin-top: var(--col-gap); }
 /* Phones: the title and the first card start on screen 1. */
 @media (max-width: 639px) {
   .page-hero { padding-block: 16px 16px; }
