@@ -6,7 +6,7 @@
 <title>About Ethan Gaither, web designer in Battle Ground, WA</title>
 <meta name="description" content="Ethan Gaither builds websites in Battle Ground, WA, and tests each one on a phone before launch. How he works, the tools he uses, and where he works.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ethan-gaither.vercel.app/about/">
 <meta property="og:url" content="https://ethan-gaither.vercel.app/about/">
@@ -55,39 +55,31 @@ fill('[data-areas-list]', SITE.serviceAreas);
 <body data-page="about">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Shared SVG sprite. #fx-glass is the refraction filter for data-fx="glass" buttons (Chromium only; see styles/buttons.css).
-     Its displacement map is a static image (/assets/fx/glass-map.png): red shifts x, green shifts y, 128 is no shift.
-     Page workers may add their own <symbol>s in their own region, never here. -->
+<!-- Shared SVG sprite. Page workers may add their own <symbol>s in their own region, never here. -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="fx-glass" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-      <feImage href="/assets/fx/glass-map.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="0.12" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="bg" aria-hidden="true"><canvas class="bg-canvas" id="bg-canvas" data-intensity="low"></canvas></div>
+<div class="bg" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="brand" href="/" data-site="name">Ethan Gaither</a>
-    <nav class="site-nav" aria-label="Primary">
-      <ul class="site-nav__list">
-        <li><a href="/">Home</a></li>
-        <li><a href="/services/">Services</a></li>
-        <li><a href="/samples/">Samples</a></li>
-        <li><a href="/about/" aria-current="page">About</a></li>
-      </ul>
-      <span class="site-nav__ink" aria-hidden="true"></span>
-    </nav>
-    <div class="site-cta">
-      <a class="btn btn--solid btn--sm" data-fx="ink" href="/start-a-project/">Start a project</a>
-      <a class="site-cta__tel" href="sms:" data-site-sms hidden>Text me</a>
-    </div>
+    <a class="btn btn--primary btn--sm site-header__cta" href="/start-a-project/">Start a project</a>
+    <details class="site-menu">
+      <summary class="site-menu__btn"><span class="site-menu__icon" aria-hidden="true"></span><span class="site-menu__label">Menu</span></summary>
+      <nav class="site-nav site-menu__panel" aria-label="Primary">
+        <ul class="site-menu__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/samples/">Samples</a></li>
+          <li><a href="/about/" aria-current="page">About</a></li>
+          <li><a href="/book-a-call/">Ask for a call</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -218,14 +210,14 @@ fill('[data-areas-list]', SITE.serviceAreas);
     </div>
   </section>
 
-  <section class="section" aria-labelledby="cta-title">
+  <section class="section" data-fab-hide aria-labelledby="cta-title">
     <div class="wrap">
       <div class="cta-panel">
         <h2 id="cta-title">Want to see if we fit?</h2>
         <p>Tell me about the site, or ask for a call. If I'm not the right person, I'll say so.</p>
         <p class="actions">
-          <a class="btn btn--solid" data-fx="ink" href="/start-a-project/">Start a project</a>
-          <a class="text-cta" href="/book-a-call/">or ask for a call</a>
+          <a class="btn btn--primary" href="/start-a-project/">Start a project</a>
+          <a class="btn btn--text" href="/book-a-call/">or ask for a call</a>
         </p>
       </div>
     </div>
@@ -244,7 +236,7 @@ fill('[data-areas-list]', SITE.serviceAreas);
         <li><a href="/">Home</a></li>
         <li><a href="/services/">Services</a></li>
         <li><a href="/samples/">Samples</a></li>
-        <li><a href="/about/">About</a></li>
+        <li><a href="/about/" aria-current="page">About</a></li>
         <li><a href="/start-a-project/">Start a project</a></li>
         <li><a href="/book-a-call/">Ask for a call</a></li>
       </ul>
@@ -253,11 +245,12 @@ fill('[data-areas-list]', SITE.serviceAreas);
       <a href="tel:" data-site-tel hidden><span data-site="phone"></span></a>
       <a href="sms:" data-site-sms hidden>Text me</a>
       <a href="mailto:gaitherethan@icloud.com" data-site="email" data-site-mailto>gaitherethan@icloud.com</a>
-      <button type="button" class="btn btn--sm" data-fx="magnetic" data-copy-email hidden>Copy email</button>
+      <button type="button" class="btn btn--secondary btn--sm" data-copy-email hidden>Copy email</button>
       <span class="copy-note" data-copy-note role="status" aria-live="polite"></span>
     </div>
     <p class="site-footer__note">Built and tested by one person. No tracking.</p>
   </div>
 </footer>
+<a class="btn btn--primary btn--sm start-fab" href="/start-a-project/">Start a project</a>
 </body>
 </html>

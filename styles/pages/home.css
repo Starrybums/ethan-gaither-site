@@ -1,365 +1,350 @@
-/* styles/pages/home.css — the home page. Owner: home worker (WORKER-BRIEFS.md, section 3.2).
-   Uses the tokens in styles/tokens.css and the shared classes in styles/shell.css. Nothing here redefines a token.
+/* home.css (v4) - the home page. Owned by the home page builder (Job 02, agent B2). Direction: Job-02/Design/C1-direction.md.
+   Order: 1 first screen, 2 the pinned night scene, 3 samples, 4 how it goes, 5 what comes with it, 6 one person, 7 questions, 8 closing.
+   Everything below is readable and stacked with no JavaScript. Pinning, rotation and the wireframe-to-built change hang off
+   html.motion-ok (set in the head when motion is allowed) and are switched on by js/home.js (html.home-live). Only transform and
+   opacity animate. No italic is used on this page: the italic Fraunces file is never fetched. */
 
-   Contents
-   1. Hero (stage 0)
-   2. What I do
-   3. The build: finished state, the frame, the captions (stages 1 to 5)
-   4. The build: live choreography (html.build-live)
-   5. What you get, proof, samples teaser
-   6. 3D showcase layout
-   7. About teaser, closing
-   8. Reduced motion */
+/* ---- Shared: the phone frame ------------------------------------------------------------------------------------------
+   Sized in em: set font-size on the wrapper to (width / 23.6). Screen 21.7em wide, bezel .95em. */
+.pf { position: relative; width: 23.6em; padding: .95em; border-radius: 3.6em; background: #0B0C10; box-shadow: 0 0 0 .12em #2A2F39, 0 3em 6em -2em rgb(0 0 0 / .5); }
+.pf__screen { position: relative; width: 21.7em; aspect-ratio: 560 / 1212; border-radius: 2.7em; overflow: hidden; background: #F6EFDF; }
+.pf__screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.pf__island { position: absolute; z-index: 3; top: 1.75em; left: 50%; width: 6.2em; height: 1.7em; margin-left: -3.1em; border-radius: 1em; background: #0B0C10; }
 
-/* ============================================================================================================
-   1. Hero
-   The words are spans in the HTML. Each one comes into focus from "I" onward (hero-focus below), the sub-line and the
-   buttons follow. Animations use fill-mode "backwards", so nothing is left on the elements afterwards (the buttons
-   keep their own transform and backdrop-filter). The glass button fades on its own, never inside a fading wrapper.
-   ============================================================================================================ */
-.hero {
-  display: flex; align-items: center;
-  min-height: min(74svh, 760px);
-  padding-block: clamp(40px, 8vw, 104px) clamp(48px, 9vw, 120px);
-}
-.hero > .wrap { width: 100%; }
-.hero__title .w { display: inline-block; }
-/* No italic above the fold: Fraunces italic is an 82 KB file the first paint would have to wait behind. */
-.hero__title em { font-style: normal; color: var(--accent); }
+/* 1. First screen */
+.hero { position: relative; padding-block: 14px 0; overflow: clip; --hero-fs: var(--fs-display); }
+.hero__grid { display: grid; gap: 18px; }
+.hero__copy { position: relative; z-index: 2; }
+.hero .eyebrow { margin-bottom: 14px; }
+.hero__title { max-width: none; margin: 0 0 18px; font-size: var(--hero-fs); line-height: .95; font-weight: 300; }
+.hero__title .hl { display: block; }
+.hero__title .rot { display: grid; color: var(--accent); }
+.rot__w { grid-area: 1 / 1; font-style: normal; white-space: nowrap; }
+html.home-live.motion-ok .rot__w { transition: transform var(--step) var(--ease-out), opacity var(--step) var(--ease-out); }
+/* With motion allowed the heading shows the first word at once (drawn by CSS, so the markup still says "businesses." for crawlers and without JavaScript). */
+html.motion-ok .rot__w:first-child:not([data-js]) { font-size: 0; }
+html.motion-ok .rot__w:first-child:not([data-js])::after { content: "coffee shops."; font-size: var(--hero-fs); }
+.rot__w.is-pre { opacity: 0; transform: translateY(.28em); }
+.rot__w.is-out { opacity: 0; transform: translateY(-.28em); }
 
-@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hero-rise { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
-@keyframes hero-plain { from { opacity: 0; } to { opacity: 1; } }
-/* The headline words start soft and faint, never fully transparent, so the first frame already paints the heading and
-   the largest-contentful-paint time is the first paint, not the end of the sweep. */
-@keyframes hero-focus { from { opacity: .3; filter: blur(12px); translate: 0 .08em; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+.hero__lede { display: flex; align-items: center; gap: 14px; max-width: 30em; margin: 0 0 20px; font-size: 1rem; line-height: 1.42; color: var(--ink); }
+.hero__face { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--paper-2); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--line); }
+.hero__actions { gap: 4px 20px; margin-bottom: 14px; }
+.hero__cue { margin: 0; }
+.hero__cue a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap-min); color: var(--ink-2); font-size: var(--fs-small); font-weight: 500; text-decoration: none; }
+.hero__cue a:hover { color: var(--ink); }
+.hero__cue svg { flex: none; }
+html.home-live.motion-ok .hero__cue svg { animation: hero-nudge 2.2s var(--ease-in-out) infinite; }
+@keyframes hero-nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(4px); } }
 
-html.motion-ok .hero__eyebrow { animation: hero-fade 480ms var(--ease-out) 80ms backwards; }
-html.motion-ok .hero__title .w { animation: hero-focus 500ms var(--ease-out) calc(100ms + var(--i, 0) * 65ms) backwards; }
-html.motion-ok .hero__lede { animation: hero-rise 520ms var(--ease-out) 800ms backwards; }
-html.motion-ok .hero__btn--1 { animation: hero-fade 520ms var(--ease-out) 940ms backwards; }
-html.motion-ok .hero__btn--2 { animation: hero-rise 520ms var(--ease-out) 1060ms backwards; }
+/* The stage: a sample on a phone, running off the bottom edge on a phone screen. */
+.hero__stage { position: relative; height: clamp(310px, 52svh, 470px); }
+.hero__tag { margin: 0; padding-top: 4px; text-align: center; font-size: .8125rem; line-height: 1.3; color: var(--ink-2); }
+.hero__tag a { display: inline-flex; align-items: center; min-height: var(--tap-min); margin: -12px 0; color: var(--ink); font-weight: 600; }
+.hbrowser { display: none; }
+.hphone { position: absolute; top: 44px; left: 50%; width: 23.6em; margin-left: -11.8em; font-size: calc(min(296px, 76vw) / 23.6); }
+.hphone .pf__island { display: none; }
+.hphone .pf { box-shadow: 0 0 0 .12em #2A2F39, 0 2em 5em -2em rgb(21 19 15 / .55); }
+.pf__screen img.is-new { opacity: 0; }
+html.home-live.motion-ok .pf__screen img { transition: opacity 600ms var(--ease-out); }
+.pf__screen img.is-old { opacity: 0; }
 
-/* Two soft discs behind the buttons, so the glass has something to bend. Light enough that the text on top keeps
-   its contrast in both colour schemes. */
-.hero__cta { position: relative; isolation: isolate; display: inline-block; padding-block: 6px; }
-.hero__orb { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.hero__orb--a {
-  width: 132px; height: 132px; left: -6px; top: -34px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--fx-accent) 34%, transparent), color-mix(in srgb, var(--fx-accent) 14%, transparent) 55%, transparent);
-}
-.hero__orb--b {
-  width: 104px; height: 104px; left: 128px; top: 24px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--fx-warm) 40%, transparent), color-mix(in srgb, var(--fx-warm) 14%, transparent) 55%, transparent);
-}
-@media (min-width: 700px) {
-  .hero__orb--a { width: 168px; height: 168px; left: -10px; top: -52px; }
-  .hero__orb--b { width: 132px; height: 132px; left: 170px; top: 22px; }
-}
-/* Phones: the header button would be a second "Start a project" on the first screen, right above the hero one. Home only
-   (only home loads this file), so the other pages keep their header button. The text-me link stays as it is. */
-@media (max-width: 559px) {
-  .site-cta .btn { display: none; }
-}
-
-/* ============================================================================================================
-   2. What I do
-   ============================================================================================================ */
-.whatido .lede { margin-bottom: 1.1em; }
-
-/* ============================================================================================================
-   3. The build, finished state
-   This is what visitors get without JavaScript, with reduced motion, or without IntersectionObserver: the heading,
-   the browser and the phone side by side, then every caption as a card with the ticks already in. The live layout
-   in section 4 takes over only under html.build-live.
-   ============================================================================================================ */
-.build {
-  --pan: 0;
-  --bezel: #1B1917;
-  --bezel-edge: color-mix(in srgb, var(--ink) 34%, transparent);
-  --pw: clamp(112px, 20vw, 200px);
-  border-top: 1px solid var(--line);
-  padding-block: var(--section-y);
-}
-.build-stage__head h2 { margin-bottom: 14px; max-width: 16em; }
-.build-intro {
-  width: min(100%, var(--maxw)); margin: 16px auto 0; color: var(--ink-2);
-  padding-inline: var(--gutter) max(var(--gutter), calc(100% - 52ch - var(--gutter)));
-}
-.build-stage__cta { display: none; margin: 0; }
-html.build-live .build-stage__cta { display: flex; }
-
-/* The frame: browser and phone, in the page's flow. */
-.frame {
-  display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 3vw, 40px);
-  width: min(100%, var(--maxw)); margin: clamp(24px, 4vw, 44px) auto 0; padding-inline: var(--gutter);
-}
-.dev--desktop {
-  flex: 1 1 auto; min-width: 0; max-width: 780px;
-  background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-  box-shadow: 0 28px 50px -30px rgb(23 20 15 / .5), 0 2px 6px rgb(23 20 15 / .08);
-}
-.dev__bar {
-  display: flex; align-items: center; gap: 12px; height: 34px; padding-inline: 12px;
-  background: var(--paper-2); border-bottom: 1px solid var(--line);
-}
-.dev__dots { display: flex; gap: 6px; flex: none; }
-.dev__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink-2); }
-.dev__url {
-  display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-width: 0; max-width: 300px; height: 22px; margin-inline: auto;
-  border: 1px solid var(--line); border-radius: 11px; background: var(--paper);
-  font: 500 11px/1 var(--sans); color: var(--ink-2); white-space: nowrap; overflow: hidden;
-}
-.dev__url svg { width: 10px; height: 10px; flex: none; }
-.dev__view { position: relative; overflow: hidden; aspect-ratio: 1200 / 720; background: #F6EFDF; }
-img[data-src] { display: none; }
-.dev__shot { display: block; width: 100%; height: auto; max-width: none; transform: translateY(calc(var(--pan) * -1%)); transition: transform 900ms var(--ease-in-out); }
-
-.dev--phone {
-  position: relative; flex: none; width: var(--pw); padding: calc(var(--pw) * .035);
-  background: var(--bezel); border-radius: 12% / 5.6%;
-  box-shadow: 0 0 0 1px var(--bezel-edge), 0 28px 50px -28px rgb(23 20 15 / .55);
-}
-.dev__screen { position: relative; overflow: hidden; aspect-ratio: 390 / 844; border-radius: 9.6% / 4.4%; background: #F6EFDF; }
-
-/* Captions as cards. */
-.build-steps {
-  list-style: none; display: grid; gap: 16px;
-  width: min(100%, var(--maxw)); margin: clamp(32px, 5vw, 56px) auto 0; padding-inline: var(--gutter);
-}
-@media (min-width: 700px) { .build-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .build-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.build-lead { display: none; }
-.build-step__card {
-  height: 100%; padding: 20px 22px;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-2);
-  transition: border-color var(--dur-4) var(--ease), box-shadow var(--dur-4) var(--ease);
-}
-.build-step__card .eyebrow { margin-bottom: .6rem; }
-.build-step__card h3 { font-size: clamp(1.35rem, 1.05rem + .9vw, 1.75rem); line-height: 1.15; margin-bottom: 10px; }
-.build-step__card p:not(.eyebrow) { margin-bottom: 0; }
-.build-step__card p + p, .build-step__card p + .checks, .build-step__card .checks + p { margin-top: 12px; }
-.build-step__card .actions { margin-top: 16px; }
-
-.checks { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); }
-.checks li { display: inline-flex; align-items: center; gap: 6px; }
-.checks svg { flex: none; width: 16px; height: 16px; color: var(--ok); }
-.build-step__owns { font: 300 1.125rem/1.35 var(--serif); }
-
-/* ============================================================================================================
-   4. The build, live
-   html.build-live (set in the page head: JavaScript, motion allowed, IntersectionObserver) switches this on.
-   type-morph.js writes data-stage / data-frame / data-font on #build; this file reads them.
-   Frames: intro, zoom, aside, phone, phone-in, review. The frame is two layers, a browser and a phone, in one grid cell.
-   Both are laid out at their largest size and only ever scaled down (never up, so text stays sharp), and only
-   translate, scale, rotate and opacity change, so everything runs on the compositor.
-   Three layers share one grid cell: .build-stage (the pinned frame), .build-steps (the captions, scrolling over it)
-   and .build-stage__head (the title, pinned above both so the headline stays readable all the way through).
-   ============================================================================================================ */
-@media (min-height: 480px) {
-  html.build-live .build { padding-block: 0; }
-  html.build-live .build-track { display: grid; }
-  html.build-live .build-stage {
-    grid-area: 1 / 1; align-self: start; position: sticky; top: 0; z-index: 1;
-    height: 100svh; container: build-stage / size;
-    --dock: 0;
-  }
-  html.build-live .build-steps { grid-area: 1 / 1; z-index: 2; position: relative; display: block; margin-block: 0; pointer-events: none; }
-  html.build-live .build-stage__head { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; z-index: 3; pointer-events: none; }
-  html.build-live .build-lead { display: block; }
-  html.build-live .build-step__card { pointer-events: auto; }
-
-  /* Geometry. --dw is the browser at scale 1, which is also its zoomed size: 93% of the stage width (BRIEF-v3 14.2 asks for
-     92 to 94%), capped at 1800px (the width of the screenshot) and, on very short windows, at the width that leaves about
-     200px of the frame below the fold (the zoomed frame bleeds off the bottom on purpose).
-     --dwo is the size the browser used to be laid out at (it fits the stage height). The resting and aside sizes are fractions
-     of --dwo, so they keep their old sizes. tan(atan2(a, b)) is a / b as a plain number: that is how two lengths become the
-     unitless scale. At 1440x900 the frame at full zoom is 1339px wide, 93% of the viewport (it was 1127px, 78%). The resting
-     frame is 9% wider than it was (.698 where it was .64), so the travel from rest to full zoom is 9% longer (1.70x, was 1.56x).
-     --pw is the phone at scale 1 (the zoomed-in phone). */
-  html.build-live .build {
-    --dw: min(93cqw, 1800px, calc((100cqh + 48px) / .6));
-    --dwo: min(1180px, 96cqw, calc((100cqh - 190px) / .63));
-    --fit: calc(tan(atan2(var(--dwo), var(--dw))));
-    --pw: min(380px, 40cqw, 45cqh);
-    --wrapR: min(50cqw, calc(var(--maxw) / 2));
-    --t: 900ms;
-    /* intro */
-    --d-s: calc(var(--fit) * .698); --d-x: 0px; --d-y: 9cqh; --d-o: 1; --d-tilt: 9deg;
-    --p-s: .5; --p-x: 0px; --p-y: 0px; --p-o: 0;
-  }
-  html.build-live .build[data-frame="zoom"] {
-    --d-s: 1; --d-x: 0px; --d-y: calc(118px + (var(--dw) * .6 + 34px) / 2 - 50cqh); --d-o: 1; --d-tilt: 0deg;
-    --p-s: .5; --p-o: 0;
-  }
-  html.build-live .build[data-frame="aside"] {
-    --d-s: calc(var(--fit) * .56); --d-x: calc(var(--wrapR) - var(--gutter) - var(--dwo) * .56 / 2); --d-y: 6cqh; --d-o: 1; --d-tilt: 0deg;
-    --p-s: .5; --p-o: 0;
-  }
-  html.build-live .build[data-frame="phone"] {
-    --d-s: .3; --d-x: 0px; --d-y: 0px; --d-o: 0; --d-tilt: 0deg;
-    --p-s: .62; --p-x: 0px; --p-y: 0px; --p-o: 1;
-  }
-  html.build-live .build[data-frame="phone-in"] {
-    --d-s: .3; --d-o: 0;
-    --p-s: 1; --p-x: 8cqw; --p-y: 0px; --p-o: 1;
-  }
-  html.build-live .build[data-frame="review"] {
-    --d-s: .3; --d-o: 0;
-    --p-s: .8; --p-x: calc(var(--wrapR) - var(--gutter) - var(--pw) * .8 / 2); --p-y: 0px; --p-o: 1;
-  }
-  /* Which part of the sample the browser shows (percent of the tall screenshot): pages, form, tap to call, map, speed. */
-  html.build-live .build[data-stage="3"] { --pan: 69; }
-  html.build-live .build[data-stage="4"] { --pan: 42.5; }
-  html.build-live .build[data-stage="5"] { --pan: 45; }
-
-  html.build-live .frame {
-    position: absolute; inset: 0; width: auto; margin: 0; padding: 0;
-    display: grid; grid-template: 100% / 100%; place-items: center; pointer-events: none;
-  }
-  html.build-live .dev { grid-area: 1 / 1; transition: translate var(--t) var(--ease-in-out), scale var(--t) var(--ease-in-out), transform var(--t) var(--ease-in-out), opacity 560ms var(--ease); }
-  html.build-live .dev--desktop {
-    width: var(--dw); max-width: none; flex: none;
-    translate: var(--d-x) var(--d-y); scale: var(--d-s); opacity: var(--d-o);
-    transform: perspective(1800px) rotateX(var(--d-tilt));
-  }
-  html.build-live .dev--phone {
-    width: var(--pw);
-    translate: var(--p-x) var(--p-y); scale: var(--p-s); opacity: var(--p-o);
-  }
-
-  /* The head: eyebrow and title top-left on the page grid, the two CTAs top-right. It is pinned above the captions and
-     carries a scrim that fades out downward, so a caption scrolling up slides under the title instead of over it. */
-  html.build-live .build-stage__head {
-    height: 116px; padding-top: clamp(16px, 3vh, 36px);
-    background: linear-gradient(to bottom, var(--paper) 0, var(--paper) calc(100% - 34px), transparent);
-  }
-  html.build-live .build-stage__head .wrap { position: relative; }
-  html.build-live .build-stage__head h2 { font-size: clamp(1.7rem, 1rem + 1.7vw, 2.4rem); max-width: 60%; margin-bottom: 0; }
-  html.build-live .build-stage__head .eyebrow { margin-bottom: .5rem; }
-  html.build-live .build-intro {
-    position: absolute; z-index: 2; top: 120px; left: calc(50% - min(50%, var(--maxw) / 2) + var(--gutter)); width: min(40ch, 42%); margin: 0; padding: 0;
-    transition: opacity 400ms var(--ease), visibility 0s linear 0s;
-  }
-  html.build-live .build[data-frame]:not([data-frame="intro"]) .build-intro { opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease), visibility 0s linear 300ms; }
-  html.build-live .build-stage__cta { position: absolute; top: -8px; right: var(--gutter); pointer-events: auto; }
-
-  /* The captions scroll over the pinned frame, in the left column. */
-  html.build-live .build-lead { height: 86svh; }
-  html.build-live .build-step {
-    display: flex; align-items: center; width: clamp(17rem, 36%, 26rem); min-height: 54svh; pointer-events: none;
-  }
-  html.build-live .build-step[data-frame="zoom"] { min-height: 80svh; align-items: flex-end; padding-bottom: 4svh; }
-  /* The first caption parks at the bottom of the screen while the browser fills the frame, then rides up and away. */
-  html.build-live .build-step[data-frame="zoom"] .build-step__card { position: sticky; bottom: 4svh; }
-  html.build-live .build-step[data-frame="phone"], html.build-live .build-step[data-frame="phone-in"] { min-height: 70svh; }
-  html.build-live .build-step--last { min-height: 100svh; }
-  html.build-live .build-step__card { width: 100%; box-shadow: 0 16px 36px -24px rgb(23 20 15 / .45); }
-  html.build-live .build-step.is-active .build-step__card { border-color: var(--ink); }
-
-  /* The checks tick in one by one when the review stage arrives. Only the tick animates, so the labels stay readable. */
-  html.build-live .checks svg { transition: opacity 160ms var(--ease), scale 160ms var(--ease); }
-  html.build-live .build:not([data-frame="review"]) .checks svg { opacity: 0; scale: .4; }
-  html.build-live .build[data-frame="review"] .checks svg {
-    transition: opacity 320ms var(--ease-out) calc(var(--j, 0) * 160ms + 500ms), scale 320ms var(--ease-spring) calc(var(--j, 0) * 160ms + 500ms);
-  }
-}
-
-/* Phones and small tablets: the frame docks at the top of the screen and the captions scroll underneath it. */
-@media (max-width: 899px) and (min-height: 480px) {
-  html.build-live .build { --pin-h: clamp(290px, 46svh, 440px); --pw: min(240px, 58cqw); --ph: calc(var(--pw) * 2.083); }
-  html.build-live .build-stage { height: var(--pin-h); z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); overflow: hidden; --dock: 1; }
-  html.build-live .build-stage__head { z-index: 4; height: 44px; padding: 0; background: none; }
-  html.build-live .build-steps { margin-top: var(--pin-h); padding-inline: var(--gutter); }
-  html.build-live .build {
-    --dw: calc(100cqw - 2 * var(--gutter));
-    --d-s: .68; --d-y: 40px; --d-tilt: 8deg; /* was .74: the travel to full zoom (1) is 9% longer, and the frame still stops inside the gutters */
-  }
-  html.build-live .build[data-frame="zoom"] { --d-s: 1; --d-y: 22px; }
-  html.build-live .build[data-frame="aside"] { --d-s: .86; --d-x: 0px; --d-y: 22px; }
-  html.build-live .build[data-frame="phone"] { --p-s: .7; --p-x: 0px; --p-y: 22px; }
-  html.build-live .build[data-frame="phone-in"] { --p-s: 1; --p-x: 0px; --p-y: calc(44px + var(--ph) / 2 - 50cqh); }
-  html.build-live .build[data-frame="review"] { --p-s: .7; --p-x: 0px; --p-y: 22px; }
-
-  html.build-live .build-stage__head .wrap { padding-top: 8px; }
-  html.build-live .build-stage__head h2 { max-width: none; font-size: 1.3rem; }
-  html.build-live .build-stage__head .eyebrow, html.build-live .build-stage__cta { display: none; }
-  html.build-live .build-intro { left: var(--gutter); right: var(--gutter); width: auto; top: 40px; font-size: var(--fs-small); line-height: 1.4; }
-
-  html.build-live .build-lead { height: 36svh; }
-  html.build-live .build-step, html.build-live .build-step[data-frame="zoom"], html.build-live .build-step[data-frame="phone"], html.build-live .build-step[data-frame="phone-in"] {
-    width: 100%; min-height: calc(100svh - var(--pin-h)); align-items: flex-start; padding-block: 20px 0;
-  }
-  html.build-live .build-step[data-frame="zoom"] .build-step__card { position: static; }
-  html.build-live .build-step--last { min-height: calc(100svh - var(--pin-h) + 20svh); }
-  html.build-live .build-step__card { padding: 16px 18px; }
-  html.build-live .build-step__card h3 { font-size: clamp(1.3rem, 5.6vw, 1.55rem); }
-  html.build-live .build-step__card p:not(.eyebrow) { font-size: .9375rem; line-height: 1.5; }
-}
-
-/* ============================================================================================================
-   5. What you get, proof, samples teaser
-   ============================================================================================================ */
-.offer-grid { display: grid; gap: 16px; margin-top: clamp(24px, 4vw, 40px); }
-@media (min-width: 700px) { .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.offer-card { padding: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-2); }
-.offer-card__icon { width: 28px; height: 28px; margin-bottom: 14px; color: var(--accent); }
-.offer-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
-.offer-card p { margin-bottom: 0; color: var(--ink-2); max-width: 46ch; }
-.offer-foot { margin-top: clamp(28px, 4vw, 44px); }
-.offer-foot__price { margin-bottom: 18px; font: 300 var(--fs-quote)/1.35 var(--serif); }
-.offer-foot__price .label { margin: 0 14px 0 0; vertical-align: .15em; }
-.offer-foot .actions { margin-bottom: 16px; }
-.offer-foot .small { margin: 0; }
-
-.proof-grid { display: grid; gap: 0; }
-@media (min-width: 900px) { .proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--col-gap); } }
-.proof { padding-block: 28px; border-top: 1px solid var(--line); }
-@media (min-width: 900px) { .proof { padding-right: 16px; } }
-.proof h3 { margin-bottom: 14px; }
-.proof p:last-child { margin-bottom: 0; }
-.proof .go { margin-top: 14px; font-weight: 500; }
-
-.samples-teaser__more { margin-top: clamp(24px, 4vw, 36px); }
-
-/* ============================================================================================================
-   6. 3D showcase
-   js/scene3d.js and styles/effects.css own the stage and its layers. This is the section layout only.
-   ============================================================================================================ */
-.showcase__grid { display: grid; gap: clamp(28px, 5vw, 56px); align-items: center; }
 @media (min-width: 900px) {
-  .showcase__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .hero { padding-block: clamp(20px, 5svh, 56px) clamp(32px, 7svh, 72px); --hero-fs: clamp(3.4rem, 1.4rem + 4.6vw, 5.9rem); min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; }
+  .hero > .wrap { max-width: var(--maxw); }
+  .hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; column-gap: clamp(24px, 4vw, 64px); }
+  .hero__lede { font-size: 1.1875rem; }
+  .hero__stage { height: auto; overflow: visible; aspect-ratio: 1 / .96; max-height: 78svh; width: 100%; }
+  .hero__tag { position: absolute; z-index: 3; left: 0; right: 0; bottom: -6px; padding: 0; }
+  .hbrowser { display: block; position: absolute; left: 0; top: 2%; width: 88%; border-radius: 14px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgb(21 19 15 / .12), 0 40px 70px -40px rgb(21 19 15 / .55); }
+  .hbrowser__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #EEE9DF; font-size: .75rem; color: #57524A; }
+  .hbrowser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #CFC7B8; }
+  .hbrowser__bar span { margin-left: 10px; padding: 2px 14px; border-radius: 99px; background: #FAF7F2; }
+  .hbrowser__view { position: relative; aspect-ratio: 1100 / 688; background: #F6EFDF; }
+  .hbrowser__view img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  html.home-live.motion-ok .hbrowser__view img { transition: opacity 600ms var(--ease-out); }
+  .hphone { top: auto; bottom: 4%; left: auto; right: 0; margin-left: 0; width: 23.6em; font-size: calc(clamp(180px, 15.6vw, 232px) / 23.6); }
+  .hphone .pf { box-shadow: 0 0 0 .12em #2A2F39, 0 2em 5em -1.5em rgb(21 19 15 / .6); }
 }
-.showcase__text > :last-child { margin-bottom: 0; }
-.showcase__text h2 { margin-bottom: 16px; }
-/* "Scroll to pull the layers apart" is only true while scene3d.js is driving the stack (it adds .is-live to the section).
-   Without JavaScript, under reduced motion, with save-data, or if the module fails, the stack is still and the sentence is gone. */
-.showcase__hint { display: none; }
-.showcase.is-live .showcase__hint { display: inline; }
-@media (prefers-reduced-motion: reduce) { .showcase.is-live .showcase__hint { display: none; } }
 
-/* ============================================================================================================
-   7. About teaser, closing
-   ============================================================================================================ */
-.about-teaser__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px clamp(20px, 3vw, 40px); }
-.about-teaser__portrait { flex: none; width: 136px; }
-@media (min-width: 900px) { .about-teaser__portrait { width: 200px; } }
-.about-teaser__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-2); border: 1px solid var(--line); }
-.about-teaser__row .measure { flex: 1 1 18rem; }
-.about-teaser__row .measure > :last-child { margin-bottom: 0; }
+/* 2. "Watch one get built": the pinned night scene
+   Static (no JavaScript, reduced motion): the finished phone, then the five captions as a list.
+   Pinned (html.motion-ok): .build__stage sticks; js/home.js sets has-0..has-4 (cumulative) and data-step on .build. */
+.build { position: relative; color: var(--ink); }
+.build__grid { display: grid; gap: 28px; padding-block: clamp(48px, 9vw, 96px); }
+.build__head h2 { font-size: clamp(1.9rem, 7.6vw, 3.6rem); margin: 0; }
+.samples__head h2, .how__head h2, .offer__head h2, .who__text h2, .faq__head h2 { font-size: clamp(1.95rem, 1rem + 3.7vw, 3.6rem); }
+.lede { text-wrap: pretty; }
 
-.closing__inner { max-width: 46rem; margin-inline: 0; }
-.closing h2 { font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.6rem); margin-bottom: 16px; }
-.closing .actions { margin-bottom: 18px; }
-.closing .small { margin: 0; }
+.scene { --ph: clamp(300px, 52svh, 520px); position: relative; width: 100%; height: var(--ph); font-size: calc(var(--ph) / 50); }
+.scene > * { position: absolute; }
+.phone { top: 0; left: 50%; width: 23.6em; margin-left: -11.8em; transform-origin: 50% 50%; will-change: transform; }
+.browser { display: none; }
+.serp { display: none; }
 
-/* ============================================================================================================
-   8. Reduced motion
-   The build never goes live (no html.build-live), the hero words do not animate (they are gated on html.motion-ok),
-   and the whole hero gets one plain 200 ms fade. The global switch in motion.css cuts every animation to 0.01 ms with
-   !important, so this rule says !important too and wins on specificity.
-   ============================================================================================================ */
+/* the tiny coffee-shop page */
+.tp { position: relative; width: 21.7em; height: 46.97em; padding: 3em 1.1em 0; border-radius: 2.7em; overflow: hidden; background: #F6EFDF; color: #1D3A2C; font: 500 1em/1.3 var(--sans); }
+.tp b { font-weight: 600; }
+.pc { position: relative; margin-bottom: .9em; border-radius: 1.3em; }
+.pc__wf { position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; }
+.pc__real { position: relative; height: 100%; }
+.tp__head { height: 3.1em; margin-bottom: .6em; }
+.tp__head .pc__real { display: flex; align-items: center; gap: .6em; color: #1D3A2C; }
+.tp__head svg { flex: none; width: 1.6em; height: 1.6em; color: #8A5A2B; }
+.tp__head b { font: 400 1.35em/1 var(--serif); letter-spacing: -.01em; }
+.tp__menu { position: relative; flex: none; margin-left: auto; width: 1.5em; height: .13em; background: #1D3A2C; border-radius: 2px; box-shadow: 0 -.45em 0 #1D3A2C, 0 .45em 0 #1D3A2C; }
+.tp__hero { height: 16em; }
+.tp__hero .pc__real { height: 100%; padding: 1.45em 1.3em; border-radius: 1.3em; background: #1D3A2C; color: #F6EFDF; }
+.tp__eye { margin: 0 0 .7em; font-size: .78em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E3C38A; }
+.tp__h { margin: 0 0 .5em; font: 300 2.4em/1.02 var(--serif); letter-spacing: -.02em; }
+.tp__h em { display: block; font-style: normal; color: #E3C38A; }
+.tp__sub { margin: 0 0 1.2em; font-size: 1.1em; line-height: 1.35; color: #E9E3D1; }
+.tp__btns { display: flex; gap: .7em; margin: 0; font-size: .98em; font-weight: 600; }
+.tp__btns span { display: inline-flex; align-items: center; height: 2.6em; padding: 0 1.2em; border-radius: 2em; }
+.tp__b1 { background: #F6EFDF; color: #1D3A2C; }
+.tp__b2 { border: .12em solid #F6EFDF; color: #F6EFDF; }
+.tp__trio { height: 6.6em; }
+.tp__trio .pc__real { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8em; }
+.tp__trio .pc__real > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45em; border-radius: 1.1em; background: #EADFC6; }
+.tp__trio svg { width: 2.3em; height: 2.3em; color: #1D3A2C; }
+.tp__trio b { font-size: 1.05em; }
+.tp__find { height: 10.4em; }
+.tp__find .pc__real { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: .7em; padding: .9em; border-radius: 1.3em; background: #EADFC6; }
+.tp__hours { display: flex; flex-direction: column; gap: .35em; font-size: .92em; line-height: 1.25; }
+.tp__hours b { font: 400 1.35em/1 var(--serif); margin-bottom: .25em; }
+.tp__map { display: grid; place-items: center; border-radius: .9em; background:
+  linear-gradient(115deg, transparent 46%, #F6EFDF 46% 54%, transparent 54%), linear-gradient(20deg, transparent 58%, #F6EFDF 58% 64%, transparent 64%), #C3D3BD; }
+.tp__map svg { width: 2.4em; height: 2.4em; color: #B3261E; }
+.tp__dir { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; height: 2.6em; margin: 0; border-radius: 2em; background: #1D3A2C; color: #F6EFDF; font-size: .98em; font-weight: 600; }
+.tp__call { position: absolute; left: 1.1em; right: 1.1em; bottom: 1.2em; display: flex; align-items: center; justify-content: center; gap: .6em; height: 3.2em; border-radius: 2em; background: #8A5A2B; color: #FFF7E8; font-size: 1.08em; box-shadow: 0 .8em 1.6em -.8em rgb(0 0 0 / .5); }
+.tp__call svg { width: 1.3em; height: 1.3em; }
+.tp__tap { position: absolute; right: 1.2em; top: 50%; width: 1.4em; height: 1.4em; margin-top: -.7em; border-radius: 50%; box-shadow: 0 0 0 .14em rgb(255 247 232 / .8); opacity: 0; }
+
+/* caption area */
+.build__foot { display: grid; gap: 22px; }
+.caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cap { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-3); background: var(--paper-2); }
+.cap__n { margin: 0 0 8px; font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.cap h3 { margin: 0 0 8px; font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.08; letter-spacing: -.015em; }
+.cap p:last-child { margin: 0; color: var(--ink-2); max-width: 34em; }
+.rail { display: none; }
+.build__open { margin: 0; }
+
+@media (min-width: 700px) {
+  .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .build__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head scene" "foot scene"; column-gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .build__head { grid-area: head; align-self: end; }
+  .scene { --ph: clamp(380px, 66svh, 640px); grid-area: scene; }
+  .build__foot { grid-area: foot; align-self: start; }
+  .build__head h2 { font-size: clamp(2.6rem, 4.4vw, 4.4rem); }
+  .caps { grid-template-columns: 1fr; }
+}
+
+/* Pinned and choreographed only when the screen is tall enough to hold the stage (not a phone on its side). */
+@media (min-height: 561px) {
+/* ---- Pinned version -------------------------------------------------------------------------------------------------- */
+html.motion-ok .build { --pin: 210vh; --pin: 210svh; }
+html.motion-ok .build__track { height: calc(100vh + var(--pin)); height: calc(100svh + var(--pin)); }
+html.motion-ok .build__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+html.motion-ok .build__grid { width: 100%; height: 100%; padding-block: 28px 92px; align-content: space-between; align-items: center; gap: 0; }
+html.motion-ok .build__head { align-self: start; }
+html.motion-ok .scene { align-self: center; }
+html.motion-ok .browser, html.motion-ok .serp { display: block; }
+html.motion-ok .build__foot { align-self: end; gap: 14px; }
+html.motion-ok .caps { display: grid; gap: 0; }
+html.motion-ok .cap { grid-area: 1 / 1; padding: 0; border: 0; border-radius: 0; background: none; opacity: 0; transform: translateY(14px); pointer-events: none;
+  transition: opacity var(--step) var(--ease-out), transform var(--step) var(--ease-out); }
+html.motion-ok .cap.is-on { opacity: 1; transform: none; pointer-events: auto; transition-delay: 90ms; }
+html.motion-ok .cap h3 { font-size: clamp(1.55rem, 6.4vw, 2.2rem); }
+html.motion-ok .cap p:last-child { font-size: var(--fs-small); line-height: 1.5; }
+html.motion-ok .rail { display: flex; gap: 14px; margin: 0; padding: 6px 0 6px 6px; list-style: none; }
+html.motion-ok .rail li { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); opacity: .28; transition: opacity var(--step) var(--ease-out); }
+html.motion-ok .rail li::after { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--ink); border-radius: 50%; opacity: 0; transition: opacity var(--step) var(--ease-out); }
+html.motion-ok .rail li.is-on { opacity: 1; }
+html.motion-ok .rail li.is-cur::after { opacity: 1; }
+html.motion-ok .build__open { display: none; }
+@media (min-width: 900px) {
+  html.motion-ok .build__grid { grid-template-rows: 1fr auto 1fr; align-content: stretch; padding-block: 48px; }
+  html.motion-ok .build__head { align-self: end; }
+  html.motion-ok .build__foot { align-self: start; padding-top: 24px; gap: 22px; }
+  html.motion-ok .cap p:last-child { font-size: var(--fs-body); }
+  html.motion-ok .build__open { display: block; }
+  html.motion-ok .scene { grid-row: 1 / -1; }
+}
+
+/* wireframe to built. Before the scene is in view (no has-0) everything is a grey block. */
+html.motion-ok .build .pc__wf { opacity: 1; transition: opacity var(--step) var(--ease-out); }
+html.motion-ok .build .pc__real { opacity: 0; transition: opacity var(--step) var(--ease-out); }
+html.motion-ok .build.has-0 :is(.tp__head, .tp__hero) .pc__wf, html.motion-ok .build.has-2 .tp__trio .pc__wf, html.motion-ok .build.has-3 .tp__find .pc__wf { opacity: 0; }
+html.motion-ok .build.has-0 :is(.tp__head, .tp__hero) .pc__real, html.motion-ok .build.has-2 .tp__trio .pc__real, html.motion-ok .build.has-3 .tp__find .pc__real { opacity: 1; }
+html.motion-ok .tp::after { content: ""; position: absolute; inset: 0; background: #F6EFDF; opacity: 0; transition: opacity var(--step) var(--ease-out); }
+html.motion-ok .build.has-0 .tp::after { opacity: 1; }
+html.motion-ok .tp > * { z-index: 1; }
+html.motion-ok .tp { background: #EDEFF3; }
+/* grey drawings */
+.tp__head .pc__wf { background:
+  radial-gradient(circle at .8em 50%, #C3C9D4 0 .75em, transparent .8em),
+  linear-gradient(#C3C9D4, #C3C9D4) 2.2em 50% / 9em .9em no-repeat,
+  linear-gradient(#C3C9D4, #C3C9D4) 100% 50% / 1.5em .9em no-repeat; }
+.tp__hero .pc__wf { background:
+  linear-gradient(#B7BEC9, #B7BEC9) 1.3em 1.6em / 7em .6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1.3em 3.2em / 14em 1.6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1.3em 5.5em / 10em 1.6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1.3em 8.3em / 12em .8em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1.3em 12.2em / 8.4em 2.6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 10.4em 12.2em / 5.4em 2.6em no-repeat, #D3D8E0; border-radius: 1.3em; }
+.tp__trio .pc__wf { background:
+  linear-gradient(#D3D8E0, #D3D8E0) 0 0 / 31.5% 100% no-repeat, linear-gradient(#D3D8E0, #D3D8E0) 50% 0 / 31.5% 100% no-repeat, linear-gradient(#D3D8E0, #D3D8E0) 100% 0 / 31.5% 100% no-repeat; border-radius: 1.1em; }
+.tp__find .pc__wf { background:
+  linear-gradient(#B7BEC9, #B7BEC9) 1em 1em / 5em .8em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1em 3em / 7em .6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1em 4.4em / 6em .6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1em 5.8em / 6.5em .6em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 9.9em 1em / 8.7em 5.7em no-repeat,
+  linear-gradient(#B7BEC9, #B7BEC9) 1em 7.6em / 17.6em 2em no-repeat, #D3D8E0; }
+/* the call bar slides up at step 2 (has-1) */
+html.motion-ok .tp__call { opacity: 0; transform: translateY(5em); transition: opacity var(--step) var(--ease-out), transform var(--step) var(--ease-out); }
+html.motion-ok .build.has-1 .tp__call { opacity: 1; transform: none; }
+html.motion-ok.home-live .build.has-1 .tp__tap { animation: tp-tap 2.4s var(--ease-out) 600ms infinite; }
+@keyframes tp-tap { 0% { transform: scale(.4); opacity: 0; } 18% { opacity: 1; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+
+/* the browser frame (step 5) and the search card (step 4) */
+html.motion-ok .browser { left: 50%; top: 3em; width: 40em; margin-left: -20em; border-radius: 1.5em; overflow: hidden; background: #fff; box-shadow: 0 0 0 .1em #2A2F39, 0 3em 6em -2em rgb(0 0 0 / .6);
+  opacity: 0; transform: translateY(4em); transition: opacity var(--step) var(--ease-out), transform var(--step) var(--ease-out); }
+.browser__bar { display: flex; align-items: center; gap: .55em; height: 2.5em; padding: 0 1em; background: #1F232C; font-size: .95em; color: #AEB3BE; }
+.browser__bar i { width: .75em; height: .75em; border-radius: 50%; background: #3B414D; }
+.browser__bar span { margin-left: .8em; padding: .15em 1.4em; border-radius: 2em; background: #11141A; }
+.browser__view { position: relative; aspect-ratio: 1100 / 688; background: #F6EFDF; }
+.browser__view img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+html.motion-ok .serp { right: 0; top: 21em; width: 24.5em; padding: 1.5em 1.6em 1.6em; border-radius: 1.6em; background: #fff; color: #202124; font-size: 1.32em; line-height: 1.3; z-index: 4;
+  box-shadow: 0 2.4em 4.6em -1.6em rgb(0 0 0 / .65); opacity: 0; transform: translateY(3em); transition: opacity var(--step) var(--ease-out), transform var(--step) var(--ease-out); }
+.serp p { margin: 0; }
+.serp__tag { margin-bottom: .8em !important; font-size: .62em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5F6368; }
+.serp__site { display: flex; align-items: center; gap: .5em; font-size: .72em; color: #4D5156; }
+.serp__site svg { width: 1.6em; height: 1.6em; padding: .25em; border-radius: 50%; background: #E8EDE6; color: #1D3A2C; }
+.serp__title { margin: .35em 0 .3em !important; font-size: 1.12em; color: #1A4DB8; font-weight: 500; }
+.serp__desc { font-size: .78em; color: #4D5156; }
+.serp__links { display: flex; gap: 1.3em; margin-top: .7em !important; font-size: .74em; color: #1A4DB8; }
+html.motion-ok .build.has-3 .serp { opacity: 1; transform: none; }
+html.motion-ok .build.has-3 .phone { transform: translate(-10.6em, 2.6em) scale(.88); }
+html.motion-ok .phone { transition: transform var(--step) var(--ease-in-out); }
+html.motion-ok .build.has-4 .serp { opacity: 0; transform: translate(0, -2em); transition-duration: 280ms; }
+html.motion-ok .build.has-4 .browser { opacity: 1; transform: none; }
+html.motion-ok .build.has-4 .phone { transform: translate(11.5em, 11.2em) scale(.6); }
+}
+
+/* 3. The samples */
+.samples { padding-block: var(--section-y) calc(var(--section-y) * .8); }
+.samples__head { margin-bottom: clamp(22px, 4vw, 40px); }
+.samples__head h2 { max-width: 15em; }
+.samples__head .lede { margin: 16px 0 0; }
+.cards { position: relative; }
+.cards__list { display: flex; gap: 14px; margin: 0; padding: 6px var(--gutter) 26px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.cards__list::-webkit-scrollbar { display: none; }
+.cards__list:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: var(--radius-3); }
+.card { position: relative; flex: 0 0 min(80vw, 340px); display: flex; flex-direction: column; scroll-snap-align: start; border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden; background: var(--paper);
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out); }
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--c); border-bottom: 4px solid var(--c); }
+.card__body .card__fine { margin-top: 10px; font-size: .8125rem; color: var(--ink-2); }
+.card__body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 20px; }
+.card__body p { margin: 0; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.5; }
+.card__kind { margin-bottom: 4px !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem !important; }
+.card__name { margin: 0 0 8px; font: 400 1.5rem/1.12 var(--serif); letter-spacing: -.015em; }
+.card__link { color: var(--ink); text-decoration: none; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card__go { display: flex; align-items: center; gap: 6px; margin-top: auto !important; padding-top: 14px; color: var(--accent) !important; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -26px rgb(21 19 15 / .55); } }
+@media (min-width: 900px) {
+  .cards { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+  .cards__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 0; overflow: visible; scroll-snap-type: none; }
+  .card { flex: none; }
+  .card--wide { grid-column: 1 / -1; flex-direction: row; }
+  .card--wide .card__img { width: 52%; flex: none; height: auto; aspect-ratio: 16 / 10; border-bottom: 0; border-right: 4px solid var(--c); }
+  .card--wide .card__body { justify-content: center; padding: 28px 34px; }
+  .card--wide .card__name { font-size: 2.1rem; }
+  .card--wide .card__body p { font-size: 1.0625rem; max-width: 30em; }
+}
+
+/* 4. How it goes: a line that draws as you scroll */
+.how, .offer, .who, .faq { padding-block: clamp(44px, 8vw, 104px); }
+.how { border-top: 1px solid var(--line); }
+.how__head { margin-bottom: clamp(24px, 4vw, 44px); }
+.how__head h2 { max-width: 14em; }
+.how__steps { position: relative; margin: 0; padding: 0 0 0 58px; list-style: none; --p: 1; }
+.how__steps::before { content: ""; position: absolute; left: 19px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+.how__steps::after { content: ""; position: absolute; left: 19px; top: 14px; bottom: 14px; width: 2px; background: var(--accent); transform-origin: 50% 0; transform: scaleY(var(--p)); }
+.how__steps li { position: relative; padding-bottom: clamp(28px, 6vw, 52px); }
+.how__steps li:last-child { padding-bottom: 0; }
+.how__n { position: absolute; left: -58px; top: -2px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); color: var(--ink-2); font: 600 1rem/1 var(--sans); }
+.how__n::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--accent); opacity: 0; z-index: -1; }
+.how__steps h3 { margin: 0 0 8px; font-size: clamp(1.5rem, 5.4vw, 2.2rem); line-height: 1.1; letter-spacing: -.015em; }
+.how__steps p { margin: 0; color: var(--ink-2); max-width: 36em; }
+html.home-live.motion-ok .how__steps li .how__n { transition: color var(--step) var(--ease-out), transform var(--step) var(--ease-out); }
+html.home-live.motion-ok .how__steps li.is-on .how__n { color: var(--on-accent); border-color: var(--accent); background: var(--accent); }
+@media (min-width: 900px) {
+  .how .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .how__head { grid-column: 1 / 5; position: sticky; top: 32px; align-self: start; }
+  .how__steps { grid-column: 6 / 13; }
+}
+
+/* 5. What comes with it */
+.offer { border-top: 1px solid var(--line); }
+.offer__head { margin-bottom: clamp(22px, 4vw, 40px); }
+.offer__grid { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pt { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; align-items: center; padding: 16px 18px 18px; border-radius: var(--radius-3); background: var(--paper-2); }
+.pt svg { width: 26px; height: 26px; color: var(--accent); }
+.pt h3 { margin: 0; font-size: 1.35rem; line-height: 1.12; letter-spacing: -.012em; }
+.pt p { grid-column: 1 / -1; margin-top: 8px !important; }
+.pt p { margin: 0; color: var(--ink-2); font-size: var(--fs-small); line-height: 1.55; }
+.offer__price { margin: 26px 0 0; max-width: 44em; font-size: var(--fs-lede); line-height: 1.45; }
+@media (min-width: 640px) { .offer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .offer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pt { display: block; padding: 24px 22px 26px; } .pt svg { width: 28px; height: 28px; margin-bottom: 14px; } .pt p { margin-top: 0 !important; } }
+
+/* 6. One person */
+.who { border-top: 1px solid var(--line); }
+.who__grid { display: grid; gap: 28px; align-items: center; }
+.who__photo { margin: 0; width: min(148px, 40vw); }
+.who__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-4); background: var(--paper-2); }
+.who__text h2 { margin-bottom: 16px; }
+.who__text .lede { color: var(--ink); margin-bottom: 14px; }
+.who__text p { max-width: 36em; }
+.who__text .actions { margin-top: 20px; }
+@media (min-width: 900px) {
+  .who__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 6vw, 88px); }
+  .who__photo { width: 100%; max-width: 380px; }
+}
+
+/* 7. Questions */
+.faq { border-top: 1px solid var(--line); }
+.faq__grid { display: grid; gap: 22px; }
+.faq__list { border-top: 1px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font: 400 1.3rem/1.2 var(--serif); letter-spacing: -.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform var(--dur-2) var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.faq summary:hover { color: var(--accent-ink); }
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.faq__a { padding: 0 0 22px; max-width: var(--maxw-text); color: var(--ink-2); }
+.faq__a p { margin: 0; }
+@media (min-width: 900px) {
+  .faq__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .faq__head { grid-column: 1 / 5; }
+  .faq__list { grid-column: 6 / 13; }
+}
+
+/* 8. Closing block (full colour; the footer sits flat against it) */
+.closing { padding-block: clamp(64px, 12vw, 128px); }
+.closing h2 { max-width: 12em; font-size: clamp(2.4rem, 1rem + 6.6vw, 5.6rem); line-height: 1; }
+.closing .lede { margin: 18px 0 26px; max-width: 28em; color: var(--ink); }
+.closing .actions { gap: 6px 24px; }
+
+/* The wash fades between chapters (it is set from js/home.js). */
 @media (prefers-reduced-motion: reduce) {
-  .hero { animation: hero-plain 200ms linear both !important; animation-duration: 200ms !important; }
-  .dev__shot { transition: none; }
+  .hero__cue svg, .tp__tap { animation: none !important; }
 }

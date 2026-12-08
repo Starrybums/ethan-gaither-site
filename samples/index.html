@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample websites for small businesses | Ethan Gaither</title>
-<meta name="description" content="Complete sample websites for made-up businesses: a coffee shop, a restaurant, a clothing label, an online store and more, built the way a client's would be.">
+<meta name="description" content="Sample websites for made-up businesses: a coffee shop, a restaurant, a clothing label, a store and more, built the way a client's would be.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ethan-gaither.vercel.app/samples/">
 <meta property="og:url" content="https://ethan-gaither.vercel.app/samples/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ethan Gaither">
 <meta property="og:title" content="Sample websites for small businesses | Ethan Gaither">
-<meta property="og:description" content="Complete sample websites for made-up businesses: a coffee shop, a restaurant, a clothing label, an online store and more, built the way a client's would be.">
+<meta property="og:description" content="Sample websites for made-up businesses: a coffee shop, a restaurant, a clothing label, a store and more, built the way a client's would be.">
 <meta property="og:image" content="https://ethan-gaither.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sample websites for small businesses | Ethan Gaither">
-<meta name="twitter:description" content="Complete sample websites for made-up businesses: a coffee shop, a restaurant, a clothing label, an online store and more, built the way a client's would be.">
+<meta name="twitter:description" content="Sample websites for made-up businesses: a coffee shop, a restaurant, a clothing label, a store and more, built the way a client's would be.">
 <meta name="twitter:image" content="https://ethan-gaither.vercel.app/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
@@ -44,39 +44,31 @@
 <body data-page="samples">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Shared SVG sprite. #fx-glass is the refraction filter for data-fx="glass" buttons (Chromium only; see styles/buttons.css).
-     Its displacement map is a static image (/assets/fx/glass-map.png): red shifts x, green shifts y, 128 is no shift.
-     Page workers may add their own <symbol>s in their own region, never here. -->
+<!-- Shared SVG sprite. Page workers may add their own <symbol>s in their own region, never here. -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="fx-glass" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-      <feImage href="/assets/fx/glass-map.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="0.12" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="bg" aria-hidden="true"><canvas class="bg-canvas" id="bg-canvas" data-intensity="low"></canvas></div>
+<div class="bg" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="brand" href="/" data-site="name">Ethan Gaither</a>
-    <nav class="site-nav" aria-label="Primary">
-      <ul class="site-nav__list">
-        <li><a href="/">Home</a></li>
-        <li><a href="/services/">Services</a></li>
-        <li><a href="/samples/" aria-current="page">Samples</a></li>
-        <li><a href="/about/">About</a></li>
-      </ul>
-      <span class="site-nav__ink" aria-hidden="true"></span>
-    </nav>
-    <div class="site-cta">
-      <a class="btn btn--solid btn--sm" data-fx="ink" href="/start-a-project/">Start a project</a>
-      <a class="site-cta__tel" href="sms:" data-site-sms hidden>Text me</a>
-    </div>
+    <a class="btn btn--primary btn--sm site-header__cta" href="/start-a-project/">Start a project</a>
+    <details class="site-menu">
+      <summary class="site-menu__btn"><span class="site-menu__icon" aria-hidden="true"></span><span class="site-menu__label">Menu</span></summary>
+      <nav class="site-nav site-menu__panel" aria-label="Primary">
+        <ul class="site-menu__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/samples/" aria-current="page">Samples</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/book-a-call/">Ask for a call</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -94,7 +86,7 @@
     <div class="wrap">
       <p class="legend">Every card below is a sample site for a fictional business (self-initiated concept). Open one and look around on your phone.</p>
       <!-- The cards. shell.js replaces the children with cards rendered from js/config.js → samples (ready ones only).
-           The static <li>s below are the no-JavaScript list for all six: keep them in step with config. -->
+           The static <li>s below are the no-JavaScript list for the first six: keep them in step with config (Lumen Tint Studio is the seventh, listed below). -->
       <ul class="sample-grid" data-samples-grid>
         <li class="sample-card" style="--card-accent:#1D3A2C"><a class="sample-card__link" href="/samples/hollow-oak/"><img class="sample-card__thumb" src="/assets/img/samples/hollow-oak-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Hollow Oak Coffee sample: a dark green banner that says Good coffee, no rush, with a coffee cup beside it."><span class="label">Sample site · fictional business</span><span class="sample-card__name">Hollow Oak Coffee</span><span class="sample-card__kind">Coffee shop</span><span class="sample-card__blurb">Menu, hours, a map and tap-to-call for a small corner shop.</span></a></li>
         <li class="sample-card" style="--card-accent:#B3261E"><a class="sample-card__link" href="/samples/casa-ortega/"><img class="sample-card__thumb" src="/assets/img/samples/casa-ortega-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Casa Ortega sample home page: a red banner with the name in large letters, a call to order button and a round patterned emblem."><span class="label">Sample site · fictional business</span><span class="sample-card__name">Casa Ortega</span><span class="sample-card__kind">Mexican restaurant</span><span class="sample-card__blurb">A full menu, order by phone and a catering request form.</span></a></li>
@@ -102,6 +94,11 @@
         <li class="sample-card" style="--card-accent:#2F5D50"><a class="sample-card__link" href="/samples/ridgeline-goods/"><img class="sample-card__thumb" src="/assets/img/samples/ridgeline-goods-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Ridgeline Goods sample store: the headline, category and price filters, and the first row of drawn products."><span class="label">Sample site · fictional business</span><span class="sample-card__name">Ridgeline Goods</span><span class="sample-card__kind">Online store</span><span class="sample-card__blurb">Product grid, filters, product pages and a working demo cart.</span></a></li>
         <li class="sample-card" style="--card-accent:#12305A"><a class="sample-card__link" href="/samples/summit-plumbing/"><img class="sample-card__thumb" src="/assets/img/samples/summit-plumbing-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Switchback Plumbing sample home page: a navy banner with the headline Plumbing help across Clark County and an orange call button."><span class="label">Sample site · fictional business</span><span class="sample-card__name">Switchback Plumbing</span><span class="sample-card__kind">Plumbing company</span><span class="sample-card__blurb">Services, service area, tap-to-call everywhere and a quote form.</span></a></li>
         <li class="sample-card" style="--card-accent:#FF3D7F"><a class="sample-card__link" href="/samples/tempo-fitness/"><img class="sample-card__thumb" src="/assets/img/samples/tempo-fitness-card.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Tempo Fitness sample home page: a black banner with the headline Train on the beat and a drawing of a metronome."><span class="label">Sample site · fictional business</span><span class="sample-card__name">Tempo Fitness</span><span class="sample-card__kind">Fitness studio</span><span class="sample-card__blurb">Class schedule, memberships and a free-trial form.</span></a></li>
+      </ul>
+      <!-- Lumen Tint Studio is a screens-only page (the demo is not online). It sits outside data-samples-grid on purpose:
+           shell.js rebuilds that grid from js/config.js, which does not list it yet. When config.js lists it, move this card into the grid and delete this list. -->
+      <ul class="sample-grid sample-grid--more">
+        <li class="sample-card" style="--card-accent:#F2B04B"><a class="sample-card__link" href="/samples/lumen-tint/"><img class="sample-card__thumb" src="/assets/img/samples/lumen-tint-build.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Lumen Tint Studio Build page on a laptop: a white car in 3D on the left, tint looks and window choices on the right, and an estimated total."><span class="label">Sample site · fictional business · self-initiated concept</span><span class="sample-card__name">Lumen Tint Studio</span><span class="sample-card__kind">Window tint shop</span><span class="sample-card__blurb">A tint builder with live pricing, and booking that lands in a CRM. Screens only: the demo is not online yet.</span></a></li>
       </ul>
     </div>
   </section>
@@ -120,6 +117,7 @@
           <p><a href="/samples/ridgeline-goods/">Ridgeline Goods</a> is a store that doesn't exist. You can filter its ten products by category and price. Each product has its own page with an Add to cart button. The cart is kept in your browser. Nothing is for sale and there's no checkout.</p>
           <p><a href="/samples/summit-plumbing/">Switchback Plumbing</a> is a plumbing company that doesn't exist. There's a call button in the header and another in the banner. The service area lists nine towns in Clark County. Where a license number would go, the page says a real build shows the real one. Quote requests aren't emailed or saved.</p>
           <p><a href="/samples/tempo-fitness/">Tempo Fitness</a> is a made-up training studio. The class schedule is a table for Monday to Saturday with the time, class, coach and level. Membership prices are left blank on purpose. Send the free-trial form and a note says it's a demo.</p>
+          <p><a href="/samples/lumen-tint/">Lumen Tint Studio</a> is a window tint shop that doesn't exist. Its page here is screens from the build: a tint builder with live pricing, a gallery of invented jobs, and an admin view where bookings land. The demo is not online yet.</p>
         </div>
       </div>
     </div>
@@ -141,14 +139,14 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="cta-title">
+  <section class="section" data-fab-hide aria-labelledby="cta-title">
     <div class="wrap">
       <div class="cta-panel">
         <h2 id="cta-title">Want one for your business?</h2>
         <p>Tell me what you do and I'll tell you what I'd build. <a href="/services/">The services page</a> explains what's included.</p>
         <p class="actions">
-          <a class="btn btn--solid" data-fx="press3d" href="/start-a-project/">Start a project</a>
-          <a class="text-cta" href="/book-a-call/">or ask for a call</a>
+          <a class="btn btn--primary" href="/start-a-project/">Start a project</a>
+          <a class="btn btn--text" href="/book-a-call/">or ask for a call</a>
         </p>
       </div>
     </div>
@@ -166,7 +164,7 @@
       <ul class="site-footer__links">
         <li><a href="/">Home</a></li>
         <li><a href="/services/">Services</a></li>
-        <li><a href="/samples/">Samples</a></li>
+        <li><a href="/samples/" aria-current="page">Samples</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/start-a-project/">Start a project</a></li>
         <li><a href="/book-a-call/">Ask for a call</a></li>
@@ -176,11 +174,12 @@
       <a href="tel:" data-site-tel hidden><span data-site="phone"></span></a>
       <a href="sms:" data-site-sms hidden>Text me</a>
       <a href="mailto:gaitherethan@icloud.com" data-site="email" data-site-mailto>gaitherethan@icloud.com</a>
-      <button type="button" class="btn btn--sm" data-fx="magnetic" data-copy-email hidden>Copy email</button>
+      <button type="button" class="btn btn--secondary btn--sm" data-copy-email hidden>Copy email</button>
       <span class="copy-note" data-copy-note role="status" aria-live="polite"></span>
     </div>
     <p class="site-footer__note">Built and tested by one person. No tracking.</p>
   </div>
 </footer>
+<a class="btn btn--primary btn--sm start-fab" href="/start-a-project/">Start a project</a>
 </body>
 </html>

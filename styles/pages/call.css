@@ -1,14 +1,16 @@
 /* styles/pages/call.css — /book-a-call/ and its sent page: the "15 minutes, no pitch" page.
-   A warm amber (--warn for text, --fx-warm for fills) is this page's colour, where the other form page uses cobalt.
+   v4: the page uses the site's cobalt (--accent) like every other page, so its button is the shell's primary button.
    A CSS-drawn clock with a 15-minute wedge, three "what it's for" points up top, then a narrow centred form.
    Airy rhythm, one column. Tokens from styles/tokens.css only. Shared field styles live in contact.css.
-   Warm text is --warn (AA on all three papers in both schemes); --fx-warm is only ever a fill behind no text. */
+   Accent text is --accent (AA on all three papers in both schemes); --warm is only ever a fill behind no text. */
 
-.call { --warm: var(--fx-warm); --warm-text: var(--warn); }
+.call { --warm: var(--accent); --warm-text: var(--accent); }
 
 /* ---- Hero: text left, clock right (the clock sits above the text on phones) -------------------------- */
-.call-hero { padding-block: clamp(44px, 8vw, 112px) clamp(36px, 6vw, 80px); }
+.call-hero { padding-block: clamp(20px, 8vw, 112px) clamp(24px, 6vw, 80px); }
 .call-hero__grid { display: grid; gap: 28px; align-items: center; grid-template-areas: "clock" "text"; }
+/* Phones: the clock is decoration, so it gives its space to the words and the page starts with the title. */
+@media (max-width: 639px) { .call-hero .clock { display: none; } }
 .call-hero__text { grid-area: text; }
 .call-hero .clock { grid-area: clock; width: clamp(80px, 22vw, 96px); }
 .call-hero h1 { max-width: 11em; }
@@ -73,7 +75,6 @@
   padding: 16px; border: 1px solid color-mix(in srgb, var(--warm) 50%, var(--line)); border-radius: 8px;
   background: color-mix(in srgb, var(--warm) 12%, var(--paper));
 }
-.call .btn--solid[data-fx="ink"]::before { background: var(--warm-text); }
 .form-success--call { border-left: 5px solid var(--ok); }
 .form-success--call .form-success__next { color: var(--ink-2); }
 

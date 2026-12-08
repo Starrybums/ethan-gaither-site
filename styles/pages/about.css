@@ -55,3 +55,14 @@
 }
 .cta-panel h2 { max-width: 16em; }
 .cta-panel p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+
+/* ---- Phones: the page title, his photo and the first words fit on screen 1 --------------------------------- */
+@media (max-width: 639px) {
+  .page-hero { padding-block: 16px 4px; }
+  .page-hero .lede { margin-bottom: .6em; }
+  #who { padding-top: 20px; }
+  #who .section-head h2 { margin-bottom: 12px; }
+  .about-intro { display: block; }
+  .about-intro::after { content: ""; display: table; clear: both; }
+  .portrait { float: left; width: 124px; margin: 4px 16px 8px 0; }
+}

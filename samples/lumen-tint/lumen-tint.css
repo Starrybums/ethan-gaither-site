@@ -1,9 +1,13 @@
 /* samples/lumen-tint/lumen-tint.css: landing page for the Lumen Tint Studio sample.
    Looks like the portfolio on purpose (tokens from styles/tokens.css). The sample itself is a Next.js app hosted elsewhere. */
 :root { --lt-sun: #F2B04B; --lt-sun-deep: #9A5B0E; }
-.lt-note { margin: 0; color: var(--ink-2); }
-.lt-staging { display: block; margin-top: 8px; color: var(--warn); font-size: var(--fs-small); }
-.page-hero .actions { margin-bottom: 16px; }
+.lt-note { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--lt-sun); color: var(--ink); font-weight: 500; max-width: var(--maxw-text); }
+/* Phones: the title, the plain note and the top of the first screen fit on screen 1. */
+@media (max-width: 639px) {
+  .page-hero { padding-block: 16px 20px; }
+  .page-hero .lede { font-size: 1.0625rem; margin-bottom: 1em; }
+  .page-hero .eyebrow { margin-bottom: 8px; }
+}
 .lt-shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--paper-2); overflow: hidden; border-top: 3px solid var(--lt-sun); }
 .lt-shot img { display: block; width: 100%; height: auto; }
 .lt-shot figcaption { padding: 12px 16px; font-size: var(--fs-small); color: var(--ink-2); }

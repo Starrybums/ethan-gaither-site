@@ -7,6 +7,15 @@
 .toc { margin-top: 8px; }
 .toc__label { margin-bottom: 12px; }
 .toc__list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Phones: one scrolling row, so the first section starts on screen 1. Links stay reachable by touch and keyboard. */
+@media (max-width: 639px) {
+  .page-hero { padding-block: 16px 20px; }
+  .page-hero .lede { margin-bottom: 1em; }
+  .toc { margin-inline: calc(var(--gutter) * -1); }
+  .toc__label { margin-inline: var(--gutter); margin-bottom: 8px; }
+  .toc__list { flex-wrap: nowrap; overflow-x: auto; padding: 2px var(--gutter) 6px; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .toc__list li { flex: 0 0 auto; scroll-snap-align: start; }
+}
 .toc__list a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
   border: 1px solid var(--line); border-radius: var(--radius-pill);
@@ -114,3 +123,11 @@
 }
 .cta-panel h2 { max-width: 16em; }
 .cta-panel p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+
+/* ---- Things you can check yourself ---------------------------------------------------------------------- */
+.proofs { list-style: none; display: grid; gap: 16px; }
+@media (min-width: 900px) { .proofs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.proof { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-3); background: var(--paper); }
+.proof > p { margin: 0; }
+.proof__small { font-size: var(--fs-small); color: var(--ink-2); }
+.proof__go { margin-top: auto !important; font-weight: 500; }

@@ -6,7 +6,7 @@
 <title>Lumen Tint Studio, a sample site | Ethan Gaither</title>
 <meta name="description" content="Lumen Tint Studio is a fictional window tint shop: a 3D tint builder with live pricing and a Washington legal check, and booking straight into a CRM. A self-initiated concept by Ethan Gaither.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,39 +27,31 @@
 <body data-page="sample-lumen-tint">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Shared SVG sprite. #fx-glass is the refraction filter for data-fx="glass" buttons (Chromium only; see styles/buttons.css).
-     Its displacement map is a static image (/assets/fx/glass-map.png): red shifts x, green shifts y, 128 is no shift.
-     Page workers may add their own <symbol>s in their own region, never here. -->
+<!-- Shared SVG sprite. -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="fx-glass" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-      <feImage href="/assets/fx/glass-map.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="0.12" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="bg" aria-hidden="true"><canvas class="bg-canvas" id="bg-canvas" data-intensity="low"></canvas></div>
+<div class="bg" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="brand" href="/" data-site="name">Ethan Gaither</a>
-    <nav class="site-nav" aria-label="Primary">
-      <ul class="site-nav__list">
-        <li><a href="/">Home</a></li>
-        <li><a href="/services/">Services</a></li>
-        <li><a href="/samples/" aria-current="page">Samples</a></li>
-        <li><a href="/about/">About</a></li>
-      </ul>
-      <span class="site-nav__ink" aria-hidden="true"></span>
-    </nav>
-    <div class="site-cta">
-      <a class="btn btn--solid btn--sm" data-fx="ink" href="/start-a-project/">Start a project</a>
-      <a class="btn btn--sm" data-fx="draw" href="/book-a-call/">Book a free call</a>
-    </div>
+    <a class="btn btn--primary btn--sm site-header__cta" href="/start-a-project/">Start a project</a>
+    <details class="site-menu">
+      <summary class="site-menu__btn"><span class="site-menu__icon" aria-hidden="true"></span><span class="site-menu__label">Menu</span></summary>
+      <nav class="site-nav site-menu__panel" aria-label="Primary">
+        <ul class="site-menu__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/samples/">Samples</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/book-a-call/">Ask for a call</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -69,10 +61,7 @@
       <p class="eyebrow">Sample site · fictional business · self-initiated concept</p>
       <h1 id="page-title">Lumen Tint Studio</h1>
       <p class="lede">A made-up window tint shop in Vancouver, Washington. I built it to show a tint shop what a site can do for the counter: pick a car, see the tint on it, get a price, and book, with the booking landing in a CRM the owner can run from a phone.</p>
-      <p class="actions">
-        <a class="btn btn--solid" data-fx="press3d" href="https://LUMEN_DEMO_URL_TBD" rel="noopener">Open the live demo <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></a>
-      </p>
-      <p class="lt-note">Admin demo: password on request. <span class="lt-staging">Staging note for Ethan: the demo link above is a placeholder until the site is deployed.</span></p>
+      <p class="lt-note">The demo is not online yet. These are screens from the build.</p>
     </div>
   </section>
 
@@ -140,8 +129,8 @@
         <h2 id="cta-title">Want something like this for your shop?</h2>
         <p>Tell me what you do and I'll tell you what I'd build. <a href="/services/">The services page</a> explains what's included.</p>
         <p class="actions">
-          <a class="btn btn--solid" data-fx="press3d" href="/start-a-project/">Start a project</a>
-          <a class="btn" data-fx="draw" href="/samples/">Back to all samples</a>
+          <a class="btn btn--primary" href="/start-a-project/">Start a project</a>
+          <a class="btn btn--secondary" href="/samples/">Back to all samples</a>
         </p>
       </div>
     </div>
@@ -161,15 +150,17 @@
         <li><a href="/samples/">Samples</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/start-a-project/">Start a project</a></li>
-        <li><a href="/book-a-call/">Book a free call</a></li>
+        <li><a href="/book-a-call/">Ask for a call</a></li>
       </ul>
     </nav>
     <div class="site-footer__contact" data-copy-scope>
+      <a href="tel:" data-site-tel hidden><span data-site="phone"></span></a>
+      <a href="sms:" data-site-sms hidden>Text me</a>
       <a href="mailto:gaitherethan@icloud.com" data-site="email" data-site-mailto>gaitherethan@icloud.com</a>
-      <button type="button" class="btn btn--sm" data-fx="magnetic" data-copy-email hidden>Copy email</button>
+      <button type="button" class="btn btn--secondary btn--sm" data-copy-email hidden>Copy email</button>
       <span class="copy-note" data-copy-note role="status" aria-live="polite"></span>
     </div>
-    <p class="site-footer__note">Built by hand. No tracking.</p>
+    <p class="site-footer__note">Built and tested by one person. No tracking.</p>
   </div>
 </footer>
 </body>
