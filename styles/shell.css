@@ -1,35 +1,36 @@
-/* shell.css — the parts every portfolio page shares: background layer, header, footer,
-   layout primitives, section head/body, reveal states, the sample card. Owned by the architect.
-   Page-specific styles go in styles/pages/<page>.css (owned by that page's worker). */
+/* shell.css — the parts every portfolio page shares (v4): the page wash, layout primitives, surfaces, skip link, scroll
+   hairline, header with its menu, the phone Start a project pill, footer, section head/body, reveal states, the sample card.
+   Owned by the shell. Page-specific styles go in styles/pages/<page>.css (owned by that page's worker).
+   The exact header and footer markup, and the class contract, are in Job-02/Development/SHELL.md. */
 
-/* ---- Background layer --------------------------------------------------------
-   <div class="bg" aria-hidden="true"><canvas class="bg-canvas" id="bg-canvas" data-intensity="full|low"></canvas></div>
-   The static layered gradient is the fallback (reduced motion, save-data, no WebGL, no JS).
-   js/background.js adds .is-live to .bg once its first frame is drawn; the canvas then fades in over it. */
+/* ---- The page wash ------------------------------------------------------------------
+   <div class="bg" aria-hidden="true"></div>  (no canvas in v4)
+   A soft colour behind the page. A page or section sets --wash (a colour) on <html> and the background fades to it. */
 .bg {
   position: fixed; inset: 0; z-index: var(--z-bg); pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(60vmax 40vmax at 85% -10%, color-mix(in srgb, var(--fx-accent) 9%, transparent), transparent 70%),
-    radial-gradient(50vmax 36vmax at -10% 30%, color-mix(in srgb, var(--fx-warm) 10%, transparent), transparent 70%),
-    radial-gradient(70vmax 50vmax at 60% 110%, color-mix(in srgb, var(--fx-ink) 5%, transparent), transparent 70%);
+    radial-gradient(70vmax 46vmax at 100% -8%, color-mix(in srgb, var(--wash) var(--wash-alpha), transparent), transparent 70%),
+    radial-gradient(60vmax 40vmax at -12% 58%, color-mix(in srgb, var(--wash) calc(var(--wash-alpha) * .6), transparent), transparent 72%),
+    radial-gradient(70vmax 50vmax at 60% 112%, color-mix(in srgb, var(--fx-ink) 4%, transparent), transparent 70%);
+  transition: --wash 700ms var(--ease-in-out);
 }
+/* Old pages still carry the canvas: it stays hidden until js/background.js draws its first frame. */
 .bg[data-intensity="low"], .bg:has(> [data-intensity="low"]) { opacity: .7; }
 .bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity var(--dur-5) var(--ease-out); }
 .bg.is-live .bg-canvas { opacity: 1; }
-/* The background fades up first on load (brief §2a, stage 0). */
 html.motion-ok .bg { animation: fx-fade-in var(--dur-4) var(--ease-out) both; }
 
-/* ---- Layout primitives --------------------------------------------------------- */
+/* ---- Type finish: bigger, tighter display type (sizes come from tokens.css) ------------- */
+h1 { letter-spacing: var(--track-display); }
+h2 { letter-spacing: var(--track-head); }
+.display { font: 300 var(--fs-display)/var(--lh-display) var(--serif); letter-spacing: var(--track-display); text-wrap: balance; }
+
+/* ---- Layout primitives ----------------------------------------------------------------- */
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 .wrap--text { max-width: calc(var(--maxw-text) + 2 * var(--gutter)); }
 .stack > * + * { margin-top: var(--stack, var(--space-5)); }
 .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cluster, var(--space-3)); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
-/* The secondary action: a plain link beside the one primary button, sized as a 44px tap target. */
-.text-cta, .site-cta__tel { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px;
-  color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
-.text-cta:hover, .site-cta__tel:hover { color: var(--accent-ink); }
-.text-cta:focus-visible, .site-cta__tel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0; }
 .grid { display: grid; gap: var(--col-gap); }
 @media (min-width: 700px) { .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -39,7 +40,7 @@ html.motion-ok .bg { animation: fx-fade-in var(--dur-4) var(--ease-out) both; }
 .section--flush { border-top: 0; }
 .section--tight { padding-block: calc(var(--section-y) * .6); }
 
-/* Section head and body: stacked on phones; 4/8 of a 12-column grid from 900 px (v2 .split). */
+/* Split: head and body stacked on phones; 4/8 of a 12-column grid from 900 px. */
 .split { display: grid; gap: clamp(24px, 4vw, 40px); }
 @media (min-width: 900px) {
   .split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
@@ -52,87 +53,199 @@ html.motion-ok .bg { animation: fx-fade-in var(--dur-4) var(--ease-out) both; }
 .section-head h2 + p { margin-top: 16px; color: var(--ink-2); max-width: var(--maxw-text); }
 
 /* Top of an inner page (About, Services, Samples, the two forms, 404). */
-.page-hero { padding-block: clamp(40px, 7vw, 96px) clamp(40px, 6vw, 80px); }
+.page-hero { padding-block: clamp(32px, 6vw, 88px) clamp(40px, 6vw, 80px); }
 .page-hero h1 { max-width: 14em; }
 
-/* ---- Header -------------------------------------------------------------------- */
-.site-header { position: relative; z-index: var(--z-header); border-top: 1px solid var(--ink); view-transition-name: site-header; }
-.site-header__bar {
-  position: relative;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 4px 24px; padding-block: 14px 12px;
+/* ---- Surfaces: re-scope the tokens, so everything inside (cards, buttons, links) recolours by itself ----
+   <section class="surface-night">  a dark section.   <section class="surface-accent">  a full-colour section (the closing block).
+   Both are full-bleed: give them the page's .wrap inside. They do not set padding. */
+.surface-night {
+  --paper: var(--night); --paper-2: var(--night-2); --paper-3: var(--night-3);
+  --ink: var(--on-night); --ink-2: var(--on-night-2); --line: var(--night-line);
+  --accent: var(--night-accent); --accent-ink: var(--night-accent-ink); --on-accent: var(--night);
+  --on-ink: var(--night); --ok: #6CC891; --warn: #E0A458; --danger: #FF8A80;
+  background: var(--night); color: var(--ink); color-scheme: dark;
 }
-.site-header__bar::before { /* the one cobalt rule */
-  content: ""; position: absolute; left: var(--gutter); top: -1px; width: 56px; height: 3px; background: var(--accent);
+.surface-accent {
+  --paper: var(--surface-accent); --paper-2: color-mix(in srgb, #fff 12%, var(--surface-accent)); --paper-3: color-mix(in srgb, #000 18%, var(--surface-accent));
+  --ink: var(--on-surface-accent); --ink-2: var(--on-surface-accent-2); --line: rgb(255 255 255 / .38);
+  --accent: #FFFFFF; --accent-ink: #E6ECFF; --on-accent: var(--surface-accent); --on-ink: var(--surface-accent);
+  background: var(--surface-accent); color: var(--ink); color-scheme: dark;
+}
+.surface-night :where(a:not(.btn)), .surface-accent :where(a:not(.btn)) { color: inherit; }
+
+/* ---- Skip link ----------------------------------------------------------------------------- */
+.skip {
+  position: absolute; left: var(--gutter); top: -120px; z-index: var(--z-skip);
+  display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 22px;
+  border-radius: var(--radius-pill); background: var(--ink); color: var(--paper);
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 8px; color: var(--paper); outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Scroll hairline: a 3 px cobalt line along the top that grows as the page scrolls. CSS only, no markup. ----
+   It needs scroll-driven animations (Safari 26, Chrome 115); elsewhere it is simply absent. Only transform animates. */
+@supports (animation-timeline: scroll()) {
+  @media not (prefers-reduced-motion: reduce) {
+    body::before {
+      content: ""; position: fixed; z-index: var(--z-progress); left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+      background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+      animation: eg-progress linear both; animation-timeline: scroll(root block);
+    }
+    @keyframes eg-progress { to { transform: scaleX(1); } }
+  }
+}
+@media print { body::before { display: none; } }
+
+/* ---- Header ----------------------------------------------------------------------------------
+   <header class="site-header"><div class="wrap site-header__bar">
+     <a class="brand">  <a class="btn btn--primary btn--sm site-header__cta">  <details class="site-menu">…</details>
+   About 56 px tall on a phone. Not sticky. The menu is a <details>, so it opens without JavaScript. */
+.site-header { position: relative; z-index: var(--z-header); view-transition-name: site-header; }
+.site-header__bar {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+  gap: 0 8px; min-height: var(--header-h); padding-block: 6px;
 }
 .brand {
-  font: 400 1.25rem/1.2 var(--serif); letter-spacing: -.01em;
-  color: var(--ink); text-decoration: none; padding-block: 10px;
+  display: inline-flex; align-items: center; min-height: var(--tap-min); margin-right: auto;
+  font: 400 1.0625rem/1.1 var(--serif); letter-spacing: -.015em; white-space: nowrap;
+  color: var(--ink); text-decoration: none;
 }
-.brand:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+.brand:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.btn.site-header__cta { padding-inline: 13px; font-size: .875rem; }
 
-.site-nav { position: relative; order: 3; flex: 1 1 100%; }
-.site-nav__list { list-style: none; display: flex; flex-wrap: wrap; margin-inline: -10px; }
-.site-nav a {
-  display: block; padding: 12px 10px; font-size: var(--fs-small); font-weight: 500; color: var(--ink);
-  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line); text-underline-offset: .35em;
+/* The menu button */
+.site-menu { position: static; }
+.site-menu__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: var(--tap-min); min-height: var(--tap-min); padding: 0 13px;
+  list-style: none; cursor: pointer; border: var(--btn-bw) solid var(--line); border-radius: var(--radius-pill);
+  background: var(--paper); color: var(--ink); font: 600 .9375rem/1 var(--sans);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease-out);
 }
-.site-nav a:hover { color: var(--ink); text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
-.site-nav a[aria-current="page"] { text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
-/* The sliding underline. shell.js positions it under the current link and slides it to a hovered one.
-   While it is active (.has-ink on the nav) the links drop their own underline. */
-.site-nav__ink {
-  position: absolute; left: 0; bottom: 8px; height: 2px; width: var(--ink-w, 0); background: var(--ink);
-  transform: translateX(var(--ink-x, 0)); opacity: 0; pointer-events: none;
-  transition: transform var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease);
+.site-menu__btn::-webkit-details-marker { display: none; }
+.site-menu__btn::marker { content: ""; }
+.site-menu__btn:focus-visible { outline: var(--btn-ring) solid var(--accent); outline-offset: 3px; }
+.site-menu__btn:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .site-menu__btn:hover { background: var(--paper-2); border-color: var(--ink-2); } }
+.site-menu[open] > .site-menu__btn { background: var(--paper-2); border-color: var(--ink-2); }
+/* The label shows from 390 px (an iPhone Pro); below that the icon carries it and the word stays for screen readers. */
+.site-menu__label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 390px) {
+  .site-menu__btn { gap: 8px; padding: 0 14px 0 12px; }
+  .site-menu__label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
 }
-.site-nav.has-ink .site-nav__ink { opacity: 1; }
-.site-nav.has-ink a, .site-nav.has-ink a:hover, .site-nav.has-ink a[aria-current="page"] { text-decoration-color: transparent; }
+/* The icon: two bars that cross into an X while the menu is open. */
+.site-menu__icon { position: relative; flex: none; display: block; width: 18px; height: 12px; }
+.site-menu__icon::before, .site-menu__icon::after {
+  content: ""; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform var(--dur-3) var(--ease-out), top var(--dur-3) var(--ease-out);
+}
+.site-menu__icon::before { top: 1px; }
+.site-menu__icon::after { top: 9px; }
+.site-menu[open] .site-menu__icon::before { top: 5px; transform: rotate(45deg); }
+.site-menu[open] .site-menu__icon::after { top: 5px; transform: rotate(-45deg); }
 
-.site-cta { order: 2; display: flex; flex-wrap: wrap; gap: 8px; }
-/* Phones: two rows, so the hero starts high on the screen. Row 1 is the brand with the nav beside it, row 2 the two
-   CTAs side by side. The nav fits beside the brand from about 370 px wide (17 px brand, 14 px links); on a narrower
-   screen it wraps onto its own row, left-aligned, and nothing overflows. Every link and button stays 44 px tall. */
+/* The panel: full width under the bar on a phone, a 320 px card at the right edge from 600 px. */
+.site-menu__panel {
+  position: absolute; z-index: var(--z-overlay); top: calc(100% + 4px); left: var(--gutter); right: var(--gutter);
+  padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-3);
+  background: var(--paper); box-shadow: 0 22px 44px -18px rgb(21 19 15 / .38), 0 2px 6px rgb(21 19 15 / .06);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-menu__panel { box-shadow: 0 22px 44px -18px rgb(0 0 0 / .7); border-color: var(--paper-3); } }
+:root[data-theme="dark"] .site-menu__panel { box-shadow: 0 22px 44px -18px rgb(0 0 0 / .7); border-color: var(--paper-3); }
+@media (min-width: 600px) { .site-menu__panel { left: auto; width: 320px; } }
+.site-menu[open] > .site-menu__panel { animation: eg-menu-in var(--dur-3) var(--ease-out) both; transform-origin: 100% 0; }
+@keyframes eg-menu-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.site-menu__list { list-style: none; }
+.site-menu__list a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px;
+  border-radius: 14px; color: var(--ink); font: 500 1.125rem/1.2 var(--sans); text-decoration: none;
+  transition: background-color var(--dur-2) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .site-menu__list a:hover { background: var(--paper-2); color: var(--ink); text-decoration: none; } }
+.site-menu__list a:focus-visible { outline: var(--btn-ring) solid var(--accent); outline-offset: -3px; background: var(--paper-2); }
+.site-menu__list a[aria-current="page"] { font-weight: 700; background: var(--paper-2); }
+.site-menu__list a[aria-current="page"]::after { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+@media (min-width: 900px) {
+  .site-header__bar { padding-block: 10px; gap: 0 12px; }
+  .brand { font-size: 1.375rem; }
+  .site-menu__btn { gap: 10px; padding: 0 18px 0 16px; }
+  .btn.site-header__cta { padding-inline: var(--btn-px-sm); font-size: .9375rem; }
+}
+
+/* Legacy header (v3 markup on pages that have not been moved yet): brand, an inline nav, a CTA group.
+   Kept so those pages stay tidy. The new header never uses these three selectors. */
+.site-header__bar > .site-nav { order: 3; flex: 1 1 100%; }
+.site-header__bar > .site-nav .site-nav__list { list-style: none; display: flex; flex-wrap: wrap; margin-inline: -10px; }
+.site-header__bar > .site-nav a { display: block; min-height: 0; padding: 12px 10px; border-radius: 0; color: var(--ink); font: 500 var(--fs-small)/1.3 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line); text-underline-offset: .35em; justify-content: flex-start; }
+.site-header__bar > .site-nav a:hover { background: none; text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
+.site-header__bar > .site-nav a[aria-current="page"] { text-decoration-thickness: 2px; text-decoration-color: var(--ink); }
+.site-header__bar > .site-cta { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.site-header__bar > .site-nav .site-nav__ink { display: none; }
 @media (max-width: 559px) {
-  .site-header__bar { gap: 4px 8px; padding-block: 6px 10px; }
-  .brand { font-size: 1.0625rem; padding-block: 12px; }
-  .site-nav { order: 1; flex: 0 1 auto; }
-  .site-nav__list { flex-wrap: nowrap; margin-inline: -6px; }
-  .site-nav a { padding: 12px 6px; font-size: .875rem; }
-  .site-cta { order: 4; flex: 1 1 100%; }
-  .site-cta .btn { flex: 1 1 0; justify-content: center; padding-inline: 12px; }
-}
-/* Between 560 and 639 px: brand and CTAs on one row, the nav below, with less air above and below. */
-@media (min-width: 560px) and (max-width: 639px) {
-  .site-header__bar { padding-block: 8px 6px; }
-}
-@media (min-width: 700px) {
-  .site-nav a { padding-inline: 12px; font-size: 1rem; }
-  .site-nav__list { margin-inline: -12px; }
+  .site-header__bar > .site-nav { order: 1; flex: 0 1 auto; }
+  .site-header__bar > .site-nav .site-nav__list { flex-wrap: nowrap; margin-inline: -6px; }
+  .site-header__bar > .site-nav a { padding: 12px 6px; font-size: .875rem; }
+  .site-header__bar > .site-cta { order: 4; flex: 1 1 100%; padding-bottom: 6px; }
+  .site-header__bar > .site-cta .btn { flex: 1 1 0; }
 }
 @media (min-width: 1040px) {
-  .site-header__bar { flex-wrap: nowrap; padding-block: 18px 14px; }
-  .site-nav { order: 2; flex: 0 1 auto; margin-inline: auto 8px; }
-  .site-cta { order: 3; }
+  .site-header__bar > .site-nav { order: 2; flex: 0 1 auto; margin-inline: auto 8px; }
+  .site-header__bar > .site-cta { order: 3; }
+  .site-header__bar:has(> .site-nav) { flex-wrap: nowrap; justify-content: flex-start; }
 }
 
-/* ---- Footer -------------------------------------------------------------------- */
-.site-footer { border-top: 1px solid var(--line); padding-block: 40px 48px; font-size: var(--fs-small); color: var(--ink-2); }
-.site-footer__grid { display: grid; gap: 24px; }
+/* ---- The phone Start a project pill --------------------------------------------------------------
+   <a class="btn btn--primary btn--sm start-fab" href="/start-a-project/">Start a project</a>  as the last child of <body>.
+   Phones only (under 720 px). Hidden until js/shell.js shows it: after [data-fab-after] has scrolled off the top (or after
+   about one screen), and hidden again while any [data-fab-hide] element or the footer is on screen, or a form field has focus.
+   Sits bottom right and respects the safe area. Without JavaScript it never shows. */
+.btn.start-fab {
+  position: fixed; z-index: var(--z-fab);
+  right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 12px 28px -10px rgb(21 19 15 / .5), 0 2px 6px rgb(21 19 15 / .12);
+  opacity: 0; visibility: hidden; translate: 0 14px; pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out), translate var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3),
+              background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease-out);
+}
+.btn.start-fab.is-on { opacity: 1; visibility: visible; translate: 0 0; pointer-events: auto; transition-delay: 0s; }
+@media (min-width: 720px) { .btn.start-fab { display: none; } }
+@media (max-width: 719px) { html { scroll-padding-bottom: 88px; } }
+@media (prefers-reduced-motion: reduce) { .btn.start-fab { translate: 0 0; } }
+@media print { .btn.start-fab { display: none; } }
+
+/* ---- Footer ------------------------------------------------------------------------------------ */
+.site-footer {
+  margin-top: var(--space-8); padding-block: 40px calc(32px + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-4) var(--radius-4) 0 0; background: var(--paper-2);
+  font-size: var(--fs-small); color: var(--ink-2); view-transition-name: site-footer;
+}
+.site-footer__grid { display: grid; gap: 28px; }
 .site-footer p { margin: 0; }
-.site-footer__name { font: 400 1.25rem/1.2 var(--serif); color: var(--ink); margin-bottom: 4px !important; }
-.site-footer__links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px; margin-inline: -8px; }
-.site-footer__links a { display: block; padding: 10px 8px; color: var(--ink-2); }
-.site-footer__links a:hover { color: var(--ink); }
+.site-footer__name { font: 400 1.75rem/1.1 var(--serif); letter-spacing: -.02em; color: var(--ink); margin-bottom: 6px !important; }
+.site-footer__links { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.site-footer__links a { display: flex; align-items: center; min-height: var(--tap-min); color: var(--ink); text-decoration: none; font-weight: 500; }
+.site-footer__links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
+.site-footer__links a[aria-current="page"] { font-weight: 700; }
 .site-footer__contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.site-footer__contact a { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.site-footer__contact a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.site-footer__start { margin-right: 4px; }
+/* A page whose last block is full-colour: <footer class="site-footer site-footer--flush"> sits flat against it. */
+.site-footer--flush { margin-top: 0; border-radius: 0; }
 .copy-note { min-height: 1.5em; color: var(--ink-2); }
+.site-footer__note { color: var(--ink-2); }
+@media (min-width: 560px) { .site-footer__links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) {
+  .site-footer { padding-block: 56px calc(40px + env(safe-area-inset-bottom, 0px)); }
   .site-footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
-  .site-footer__who { grid-column: 1 / 4; }
-  .site-footer__nav { grid-column: 4 / 9; }
+  .site-footer__who { grid-column: 1 / 5; }
+  .site-footer__nav { grid-column: 5 / 9; }
+  .site-footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__contact { grid-column: 9 / 13; justify-content: flex-end; }
-  .site-footer__note { grid-column: 1 / -1; }
+  .site-footer__note { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); }
 }
 
 /* ---- Sample card (rendered by shell.js from js/config.js → samples, same markup as the no-JS list) ----
@@ -151,12 +264,11 @@ html.motion-ok .bg { animation: fx-fade-in var(--dur-4) var(--ease-out) both; }
 .sample-card { --card-accent: var(--accent); }
 .sample-card__link {
   position: relative; display: flex; flex-direction: column; height: 100%;
-  padding: 0 0 22px; border: 1px solid var(--line); border-radius: var(--radius-2); overflow: hidden;
+  padding: 0 0 22px; border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden;
   background: var(--paper); color: var(--ink); text-decoration: none;
   transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out), border-color var(--dur-2) var(--ease);
 }
 .sample-card__link > :not(.sample-card__swatch, .sample-card__thumb) { margin-inline: 22px; }
-/* A screenshot of the sample, when config gives one. Same place and job as the swatch. No hover zoom. */
 .sample-card__thumb {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
   margin-bottom: 18px; border-bottom: 1px solid var(--line); background: var(--card-accent);
@@ -173,7 +285,7 @@ html.motion-ok .bg { animation: fx-fade-in var(--dur-4) var(--ease-out) both; }
 .sample-card__blurb { color: var(--ink-2); }
 .sample-card__link:hover { color: var(--ink); border-color: var(--ink); }
 @media (hover: hover) and (pointer: fine) {
-  .sample-card__link:hover { transform: translateY(calc(-4px * var(--motion))); box-shadow: 0 14px 30px -18px rgb(23 20 15 / .45); }
+  .sample-card__link:hover { transform: translateY(calc(-4px * var(--motion))); box-shadow: 0 14px 30px -18px rgb(21 19 15 / .45); }
 }
 
 /* ---- Reveals ------------------------------------------------------------------------
@@ -182,7 +294,8 @@ html.motion-ok .bg { animation: fx-fade-in var(--dur-4) var(--ease-out) both; }
    (shell.js sets --i on each child). Variants: data-reveal="fade" (no rise), data-reveal="blur" (soft blur to sharp).
    Hidden only when html has both .js and .motion-ok, so content is never hidden without JavaScript or under
    reduced motion. A CSS failsafe (fx-failsafe in motion.css) shows everything after 4 s unless shell.js has
-   started (it adds .shell-ready to html), so a script that fails to load never costs the visitor the content. */
+   started (it adds .shell-ready to html), so a script that fails to load never costs the visitor the content.
+   The v4 direction asks for motion that answers the thumb: use reveals sparingly, never on the first screen. */
 html.js.motion-ok [data-reveal]:not(.is-in),
 html.js.motion-ok [data-reveal-stagger]:not(.is-in) > * {
   opacity: 0;

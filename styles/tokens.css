@@ -1,38 +1,54 @@
 /* tokens.css — the design tokens for every portfolio page (not the samples: each sample has its own).
-   Owned by the architect. Workers read these; they do not redefine them. Need a new token? Ask in your report.
-   Palette, dark scheme and type scale carry over from v2 unchanged. */
+   v4 (2026-12): fresher paper, stronger ink, a bigger and tighter display scale, a night surface, one pill button family.
+   Workers read these; they do not redefine them. Need a new token? Add it here, do not rename an old one.
+   Contrast (WCAG 2.2 AA, measured): ink 17.4:1 and ink-2 6.2:1 on the deepest paper, accent 5.1:1 on the deepest paper,
+   white on accent 6.7:1, on-night 16.9:1, on-night-2 8.3:1, night accent 7.2:1. The dark scheme below is unchanged from v3. */
+
+/* The page wash: a soft colour behind everything (see .bg in shell.css). Registered, so a page can set --wash on <html>
+   and the background fades to it. Without @property support the colour simply switches. */
+@property --wash { syntax: "<color>"; inherits: true; initial-value: #1E4FD6; }
 
 :root {
-  /* ---- Colour: ink on warm paper, one cobalt accent ---------------------- */
-  --paper: #F5F1EA;
-  --paper-2: #ECE6DC;        /* raised surfaces, frames */
-  --paper-3: #E3DBCD;        /* pressed / deeper surfaces */
-  --ink: #17140F;            /* text, solid buttons */
-  --ink-2: #5B554B;          /* secondary text (AA on paper and paper-2) */
-  --line: #D9D2C5;           /* hairlines */
-  --accent: #1E4FD6;         /* cobalt: links, the one rule, focus ring */
-  --accent-ink: #0B2A7A;     /* link hover */
+  /* ---- Colour: ink on a clean warm white, one cobalt accent ---------------- */
+  --paper: #FAF7F2;
+  --paper-2: #F1ECE3;        /* raised surfaces, frames, the footer */
+  --paper-3: #E8E1D5;        /* pressed / deepest surfaces */
+  --ink: #15130F;            /* text */
+  --ink-2: #555049;          /* secondary text (AA on paper, paper-2 and paper-3) */
+  --line: #E2DBCF;           /* hairlines (decorative; never the only cue) */
+  --accent: #1E4FD6;         /* cobalt: primary buttons, links, focus ring */
+  --accent-ink: #0B2A7A;     /* link hover, primary button hover */
   --on-ink: var(--paper);    /* text on an --ink fill */
-  --on-accent: #FFFFFF;      /* text on an --accent fill (5.9:1) */
-  --ok: #236640;             /* ticks, success (AA on paper, paper-2, paper-3) */
+  --on-accent: #FFFFFF;      /* text on an --accent fill (6.7:1) */
+  --ok: #236640;             /* ticks, success (AA on all three papers) */
   --warn: #844C0D;           /* staging tag, form warnings (AA on all three papers) */
   --danger: #B3261E;         /* form errors (AA on all three papers) */
 
+  /* The night surface: one dark section for rhythm (light, dark, colour, light). Put class "surface-night" on the
+     section; it re-scopes --paper, --ink, --accent and friends, so cards, buttons and links inside just work. */
+  --night: #0E1014;
+  --night-2: #171A21;        /* raised surface on night */
+  --night-3: #1F232C;
+  --night-line: #2A2F39;
+  --on-night: #F4F1EA;
+  --on-night-2: #AEB3BE;     /* secondary text on night (9.1:1 on --night) */
+  --night-accent: #7FA4FF;   /* cobalt, lifted for night (7.9:1 on --night) */
+  --night-accent-ink: #B7CBFF;
+
+  /* The full-colour surface (the closing block): class "surface-accent". Cobalt in both schemes. */
+  --surface-accent: #1E4FD6;
+  --on-surface-accent: #FFFFFF;
+  --on-surface-accent-2: #E6ECFF;   /* 5.7:1 on --surface-accent */
+
+  /* The wash behind the page. Pages set --wash (on <html> or a section); --wash-alpha is how strong it shows. */
+  --wash-alpha: 11%;
+
   /* Effect colours for js/background.js and js/scene3d.js (decorative only, never behind text at full strength). */
-  --fx-ink: #17140F;
-  --fx-paper: #F5F1EA;
+  --fx-ink: #15130F;
+  --fx-paper: #FAF7F2;
   --fx-accent: #1E4FD6;
   --fx-warm: #C98B4E;
   --fx-alpha: .10;           /* the most any background mark may cover the paper */
-
-  /* Liquid glass */
-  --glass-bg: rgb(245 241 234 / .42);
-  --glass-border: rgb(255 255 255 / .55);
-  --glass-edge: rgb(23 20 15 / .14);
-  --glass-hi: rgb(255 255 255 / .75);   /* specular highlight */
-  --glass-blur: 14px;
-  --glass-sat: 170%;
-  --glass-shadow: 0 1px 1px rgb(23 20 15 / .06), 0 8px 24px -8px rgb(23 20 15 / .22);
 
   /* ---- Type ---------------------------------------------------------------- */
   --serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
@@ -45,13 +61,17 @@
   --fs-small: .9375rem;
   --fs-body: clamp(1rem, .96rem + .2vw, 1.125rem);
   --fs-lede: clamp(1.125rem, 1rem + .5vw, 1.375rem);
-  --fs-h3: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
-  --fs-h2: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
-  --fs-h1: clamp(2.6rem, 1.2rem + 6.2vw, 5.5rem);
+  --fs-h3: clamp(1.45rem, 1.1rem + 1.4vw, 2.125rem);
+  --fs-h2: clamp(2.1rem, 1.2rem + 3.6vw, 3.75rem);
+  --fs-h1: clamp(2.75rem, 1.3rem + 6.8vw, 6rem);              /* page titles on inner pages */
+  --fs-display: clamp(3.1rem, 1.4rem + 8.4vw, 7.5rem);        /* the home page H1: about 3.4rem at 390 px, 7rem at 1440 px */
   --fs-quote: clamp(1.25rem, 1rem + .9vw, 1.6rem);
-  --lh-tight: 1.02;
-  --lh-head: 1.1;
+  --lh-display: .94;
+  --lh-tight: .98;
+  --lh-head: 1.06;
   --lh-body: 1.6;
+  --track-display: -.035em;  /* H1 and display type */
+  --track-head: -.022em;     /* H2 */
 
   /* ---- Space and layout ----------------------------------------------------- */
   --gutter: 16px;
@@ -66,54 +86,67 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
   --section-y: clamp(56px, 9vw, 112px);
-  --radius-1: 2px;           /* v2 buttons and labels */
-  --radius-2: 10px;          /* cards, frames */
+  --radius-1: 2px;           /* small labels and inputs (unchanged) */
+  --radius-2: 10px;          /* cards, frames (unchanged) */
+  --radius-3: 20px;          /* large cards, the menu panel */
+  --radius-4: 36px;          /* phone frames, the footer top, big surfaces */
   --radius-pill: 999px;
-  --tap: 48px;               /* minimum control height */
-  --header-h: 72px;          /* approximate header height on desktop; for sticky offsets */
+  --tap: 48px;               /* the standard control height */
+  --tap-min: 44px;           /* the smallest control height anywhere */
+  --header-h: 56px;          /* header height on a phone; for scroll offsets */
+
+  /* ---- Buttons: one pill family (styles/buttons.css) ------------------------- */
+  --btn-h: 48px;
+  --btn-h-sm: 44px;
+  --btn-px: 26px;
+  --btn-px-sm: 18px;
+  --btn-radius: var(--radius-pill);
+  --btn-bw: 1.5px;
+  --btn-ring: 3px;           /* focus ring width; its colour is --accent, 3:1 or better on every paper */
+  --btn-lift: 0 10px 22px -12px color-mix(in srgb, var(--accent) 70%, transparent);
 
   /* ---- Motion --------------------------------------------------------------- */
   --ease: cubic-bezier(.2, .7, .2, 1);          /* v2 default */
   --ease-out: cubic-bezier(.22, .8, .3, 1);     /* entrances */
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);  /* moves between two states */
-  /* A soft spring for snap-backs (magnetic, press). linear() is ignored where unsupported, so --ease-out stays. */
-  --ease-spring: var(--ease-out);
+  --ease-spring: var(--ease-out);               /* kept so old rules still resolve */
   --dur-1: 120ms;   /* colour, small state changes */
   --dur-2: 200ms;   /* hovers, presses */
   --dur-3: 360ms;   /* small moves */
   --dur-4: 600ms;   /* reveals, frame changes */
   --dur-5: 900ms;   /* the hero headline sweep */
+  --step: 420ms;    /* a scroll step on the home page: the change between two states (300 to 500 ms) */
   --stagger: 70ms;  /* delay between siblings in a staggered reveal */
   --rise: 14px;     /* how far a reveal travels */
   --motion: 1;      /* 1 when motion is allowed, 0 under reduced motion. Multiply distances by it. */
 
   /* ---- Layers ---------------------------------------------------------------- */
-  --z-bg: -1;        /* the background canvas and its static fallback */
+  --z-bg: -1;        /* the page wash */
   --z-base: 0;
   --z-raised: 1;     /* cards lifted on hover */
   --z-sticky: 5;     /* sticky frames inside a section */
   --z-header: 10;
+  --z-fab: 40;       /* the phone Start a project pill */
   --z-overlay: 50;   /* menus, dialogs */
   --z-skip: 100;     /* the skip link */
+  --z-progress: 110; /* the scroll hairline */
 
   color-scheme: light dark;
 }
-@supports (transition-timing-function: linear(0, 1)) {
-  :root { --ease-spring: linear(0, .25 7%, .62 15%, .92 24%, 1.06 33%, 1.08 40%, 1.03 52%, .99 66%, 1); }
-}
-@media (min-width: 900px) { :root { --gutter: clamp(24px, 4vw, 56px); } }
+@media (min-width: 900px) { :root { --gutter: clamp(24px, 4vw, 56px); --header-h: 68px; } }
 @media (prefers-reduced-motion: reduce) { :root { --motion: 0; --rise: 0px; } }
 
-/* ---- Dark scheme: follows the OS unless data-theme forces one (same values as v2) ---- */
+/* ---- Dark scheme: follows the OS unless data-theme forces one (same values as v3) ---- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121110; --paper-2: #1B1917; --paper-3: #24211E; --ink: #F1ECE3; --ink-2: #A89F91;
     --line: #2C2825; --accent: #7FA4FF; --accent-ink: #B7CBFF; --on-accent: #121110;
     --ok: #6CC891; --warn: #E0A458; --danger: #FF8A80;
     --fx-ink: #F1ECE3; --fx-paper: #121110; --fx-accent: #7FA4FF; --fx-warm: #D9A066; --fx-alpha: .08;
-    --glass-bg: rgb(27 25 23 / .45); --glass-border: rgb(255 255 255 / .14); --glass-edge: rgb(0 0 0 / .5);
-    --glass-hi: rgb(255 255 255 / .28); --glass-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 10px 28px -8px rgb(0 0 0 / .6);
+    --wash-alpha: 15%;
     color-scheme: dark;
   }
 }
@@ -122,8 +155,7 @@
   --line: #2C2825; --accent: #7FA4FF; --accent-ink: #B7CBFF; --on-accent: #121110;
   --ok: #6CC891; --warn: #E0A458; --danger: #FF8A80;
   --fx-ink: #F1ECE3; --fx-paper: #121110; --fx-accent: #7FA4FF; --fx-warm: #D9A066; --fx-alpha: .08;
-  --glass-bg: rgb(27 25 23 / .45); --glass-border: rgb(255 255 255 / .14); --glass-edge: rgb(0 0 0 / .5);
-  --glass-hi: rgb(255 255 255 / .28); --glass-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 10px 28px -8px rgb(0 0 0 / .6);
+  --wash-alpha: 15%;
   color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }

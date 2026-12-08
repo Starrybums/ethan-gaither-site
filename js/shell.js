@@ -3,12 +3,15 @@
    timing; they can import SITE from /js/config.js themselves.
 
    1. applies js/config.js to [data-site], [data-site-mailto], [data-site-link]
-   2. aria-current on the nav (also baked into each page), and the sliding nav underline
+   2. aria-current on the nav (also baked into each page), and the Menu (a <details>): closes on Escape, on an outside
+      click, on focus leaving it, and when a link in it is used. It opens and closes without this script too.
    3. reveals: [data-reveal] and [data-reveal-stagger] children, IntersectionObserver, once
    4. copy-email buttons ([data-copy-email] + [data-copy-note])
    5. config-driven blocks: the sample cards ([data-samples-grid]), certifications ([data-certs]),
       the booking button ([data-booking]), the reply promise ([data-promise])
-   6. the button catalogue (js/buttons.js)
+   6. the button family (js/buttons.js): the touch press state only
+   6b. the phone Start a project pill (.start-fab): shown after [data-fab-after] has left the screen (or about one screen
+      of scroll), hidden while a [data-fab-hide] element or the footer is on screen or a form field has focus
    7. lazy effects: after load, on idle (or a 1.2 s timer where requestIdleCallback is missing) or the first scroll/pointer
       move, imports js/background.js for #bg-canvas and js/scene3d.js
       for each [data-scene3d], unless the visitor asks for reduced motion or save-data. See WORKER-BRIEFS.md, "Effects contract".
@@ -55,32 +58,16 @@ function navCurrent() {
     if (match) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
-function navInk() {
-  const nav = $('.site-nav');
-  const ink = nav && $('.site-nav__ink', nav);
-  if (!nav || !ink) return;
-  const links = $$('a', nav);
-  const place = (a) => {
-    if (!a) { nav.classList.remove('has-ink'); return; }
-    const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
-    // The underline sits under the text, not the padding.
-    const pad = parseFloat(getComputedStyle(a).paddingLeft) || 0;
-    nav.style.setProperty('--ink-x', (r.left - n.left + pad).toFixed(1) + 'px');
-    nav.style.setProperty('--ink-w', Math.max(0, r.width - pad * 2).toFixed(1) + 'px');
-    ink.style.bottom = (n.bottom - r.bottom + 8) + 'px';
-    nav.classList.add('has-ink');
-  };
-  const current = () => links.find((a) => a.getAttribute('aria-current') === 'page');
-  const settle = () => place(current());
-  links.forEach((a) => {
-    a.addEventListener('pointerenter', () => place(a));
-    a.addEventListener('focus', () => place(a));
-  });
-  nav.addEventListener('pointerleave', settle);
-  nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) settle(); });
-  window.addEventListener('resize', settle);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
-  settle();
+function menu() {
+  const m = $('.site-menu');
+  if (!m) return;
+  const btn = $('summary', m);
+  const close = (back) => { if (m.open) { m.open = false; if (back && btn) btn.focus(); } };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) close(true); });
+  document.addEventListener('click', (e) => { if (m.open && !m.contains(e.target)) close(false); });
+  m.addEventListener('focusout', (e) => { if (m.open && e.relatedTarget && !m.contains(e.relatedTarget)) close(false); });
+  m.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) close(false); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) close(false); });
 }
 
 /* 3. Reveals -------------------------------------------------------------------------- */
@@ -171,6 +158,41 @@ function promise() {
   });
 }
 
+/* 6b. The phone Start a project pill ------------------------------------------------------ */
+function fab() {
+  const el = $('.start-fab');
+  if (!el) return;
+  const after = $('[data-fab-after]');
+  const hide = $$('[data-fab-hide], .site-footer');
+  const blocked = new Set();
+  let past = false, typing = false, queued = false;
+  const paint = () => { queued = false; el.classList.toggle('is-on', past && !typing && blocked.size === 0); };
+  const update = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  if ('IntersectionObserver' in window) {
+    if (after) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => { past = !en.isIntersecting && en.boundingClientRect.bottom <= 0; });
+        update();
+      }).observe(after);
+    }
+    // 80 px of margin below the screen, so the pill leaves just before the closing block arrives.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) blocked.add(en.target); else blocked.delete(en.target); });
+      update();
+    }, { rootMargin: '0px 0px 80px 0px' });
+    hide.forEach((n) => io.observe(n));
+  }
+  if (!after) {
+    const onScroll = () => { past = window.scrollY > window.innerHeight * 0.9; update(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  // On iPhone a fixed pill jumps around when the keyboard opens: hide it while a field has focus.
+  const field = (t) => t && t.matches && t.matches('input, textarea, select');
+  document.addEventListener('focusin', (e) => { typing = field(e.target); update(); });
+  document.addEventListener('focusout', () => { typing = false; update(); });
+}
+
 /* 7. Lazy effects ------------------------------------------------------------------------- */
 function readTokens() {
   const cs = getComputedStyle(root);
@@ -239,7 +261,7 @@ function lazyEffects() {
 
 applyConfig();
 navCurrent();
-navInk();
+menu();
 samples();
 certifications();
 booking();
@@ -247,4 +269,5 @@ promise();
 reveals();
 copyEmail();
 initButtons(document);
+fab();
 lazyEffects();

@@ -1,0 +1,19 @@
+/* samples/lumen-tint/lumen-tint.css: landing page for the Lumen Tint Studio sample.
+   Looks like the portfolio on purpose (tokens from styles/tokens.css). The sample itself is a Next.js app hosted elsewhere. */
+:root { --lt-sun: #F2B04B; --lt-sun-deep: #9A5B0E; }
+.lt-note { margin: 0; color: var(--ink-2); }
+.lt-staging { display: block; margin-top: 8px; color: var(--warn); font-size: var(--fs-small); }
+.page-hero .actions { margin-bottom: 16px; }
+.lt-shot { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--paper-2); overflow: hidden; border-top: 3px solid var(--lt-sun); }
+.lt-shot img { display: block; width: 100%; height: auto; }
+.lt-shot figcaption { padding: 12px 16px; font-size: var(--fs-small); color: var(--ink-2); }
+.lt-grid { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 760px) { .lt-grid { grid-template-columns: 1fr 1fr; } .lt-shot--phone { max-width: 320px; } }
+.lt-list { display: grid; gap: 18px; padding-left: 20px; margin: 0; max-width: var(--maxw-text); }
+.lt-list--plain { gap: 10px; }
+.lt-list li::marker { color: var(--lt-sun-deep); }
+.lt-fine { margin: 24px 0 0; color: var(--ink-2); font-size: var(--fs-small); max-width: var(--maxw-text); }
+.lt-cta { display: grid; gap: 20px; padding: clamp(26px, 5vw, 56px); border: 1px solid var(--ink); border-radius: var(--radius-2); background: var(--paper); }
+.lt-cta h2 { max-width: 16em; }
+.lt-cta p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+img, figure { max-width: 100%; }
